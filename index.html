@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ติวเข้มสอบใบขับขี่ 2569</title>
+<style>
+  :root{
+    --bg1:#FFF4E0;
+    --bg2:#FFE8F2;
+    --paper:#FFFFFF;
+    --hot-pink:#FF3E7F;
+    --grape:#7B2FF7;
+    --sky:#12B7E0;
+    --sun:#FFC93C;
+    --lime:#3DDC84;
+    --coral:#FF6B4A;
+    --ink:#2B2140;
+    --muted:#8B84A3;
+    --card-shadow: 0 6px 0 rgba(43,33,64,.10), 0 10px 24px rgba(43,33,64,.10);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', 'Sarabun', 'Tahoma', sans-serif;
+    background:
+      radial-gradient(circle at 15% 8%, #FFEFC2 0%, transparent 40%),
+      radial-gradient(circle at 90% 5%, #FFD6E8 0%, transparent 45%),
+      radial-gradient(circle at 85% 90%, #D8F0FF 0%, transparent 45%),
+      linear-gradient(160deg, var(--bg1), var(--bg2));
+    background-attachment:fixed;
+    color:var(--ink);
+    min-height:100vh;
+  }
+  @keyframes floaty{ 0%,100%{transform:translateY(0) rotate(-4deg);} 50%{transform:translateY(-8px) rotate(4deg);} }
+  @keyframes popIn{ 0%{transform:scale(.7); opacity:0;} 100%{transform:scale(1); opacity:1;} }
+  @keyframes bounceCorrect{ 0%{transform:scale(1);} 30%{transform:scale(1.04);} 60%{transform:scale(.98);} 100%{transform:scale(1);} }
+  @keyframes shakeWrong{ 0%,100%{transform:translateX(0);} 20%{transform:translateX(-8px);} 40%{transform:translateX(8px);} 60%{transform:translateX(-6px);} 80%{transform:translateX(6px);} }
+  @keyframes confettiFall{ 0%{ transform:translateY(-40px) rotate(0deg); opacity:1;} 100%{ transform:translateY(420px) rotate(400deg); opacity:0;} }
+  @keyframes wiggleEmoji{ 0%,100%{transform:rotate(-8deg);} 50%{transform:rotate(8deg);} }
+
+  header{
+    position:relative;
+    background:linear-gradient(120deg, var(--grape), var(--hot-pink) 60%, var(--coral));
+    color:#fff;
+    padding:26px 20px 34px;
+    text-align:center;
+    overflow:hidden;
+    border-bottom-left-radius:28px;
+    border-bottom-right-radius:28px;
+    box-shadow:0 6px 20px rgba(123,47,247,.25);
+  }
+  header .mascot{
+    font-size:2.6rem;
+    display:inline-block;
+    animation:floaty 3s ease-in-out infinite;
+    margin-bottom:2px;
+  }
+  header h1{
+    margin:2px 0 6px;
+    font-size:1.45rem;
+    font-weight:800;
+    letter-spacing:.2px;
+    text-shadow:0 2px 0 rgba(0,0,0,.12);
+  }
+  header p{
+    margin:0;
+    color:#FFE8F5;
+    font-size:.88rem;
+    font-weight:600;
+  }
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:20px 16px 70px;
+    position:relative;
+  }
+  .card{
+    background:var(--paper);
+    border-radius:20px;
+    padding:20px;
+    box-shadow:var(--card-shadow);
+    margin-bottom:18px;
+    border:3px solid #fff;
+    animation:popIn .35s ease;
+  }
+  /* --- Start screen --- */
+  .cat-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#fff;
+    border:2px solid #F0E4FF;
+    border-radius:999px;
+    padding:9px 14px;
+    font-size:.85rem;
+    font-weight:700;
+    margin:4px 6px 4px 0;
+    box-shadow:0 3px 0 rgba(43,33,64,.06);
+  }
+  .cat-pill .emoji{ font-size:1.1rem; }
+  .start-btn, .next-btn, .restart-btn{
+    display:block;
+    width:100%;
+    background:linear-gradient(120deg, var(--hot-pink), var(--coral));
+    color:#fff;
+    border:none;
+    padding:17px;
+    border-radius:16px;
+    font-size:1.08rem;
+    font-weight:800;
+    cursor:pointer;
+    margin-top:16px;
+    box-shadow:0 5px 0 #C21F5A, 0 8px 16px rgba(255,62,127,.35);
+    transition:transform .08s;
+  }
+  .start-btn:active, .next-btn:active, .restart-btn:active{ transform:translateY(3px); box-shadow:0 2px 0 #C21F5A; }
+  .secondary-btn{
+    display:block;
+    width:100%;
+    background:#fff;
+    color:var(--grape);
+    border:3px solid var(--grape);
+    padding:13px;
+    border-radius:16px;
+    font-size:.96rem;
+    font-weight:800;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .secondary-btn:active{ transform:translateY(2px); }
+  /* --- Quiz screen --- */
+  .progress-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:.85rem;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .streak-badge{
+    background:linear-gradient(120deg, var(--sun), #FFA63C);
+    color:#5A3800;
+    padding:3px 10px;
+    border-radius:999px;
+    font-weight:800;
+    font-size:.8rem;
+  }
+  .progress-bar{
+    height:14px;
+    background:#fff;
+    border-radius:999px;
+    overflow:hidden;
+    margin-bottom:18px;
+    border:2px solid #F0E4FF;
+    padding:2px;
+  }
+  .progress-fill{
+    height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--sky), var(--lime));
+    transition:width .3s ease;
+  }
+  .q-cat{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:.76rem;
+    font-weight:800;
+    color:#fff;
+    background:linear-gradient(120deg, var(--sky), var(--grape));
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:12px;
+  }
+  .q-text{
+    font-size:1.12rem;
+    font-weight:700;
+    line-height:1.55;
+    margin-bottom:18px;
+  }
+  .choice{
+    display:block;
+    width:100%;
+    text-align:right;
+    background:#FBF9FF;
+    border:3px solid #EDE4FB;
+    border-radius:14px;
+    padding:14px 18px;
+    font-size:.98rem;
+    font-weight:600;
+    margin-bottom:11px;
+    cursor:pointer;
+    line-height:1.4;
+    transition:border-color .15s, background .15s, transform .1s;
+  }
+  .choice:active{ transform:scale(.98); }
+  .choice.correct{
+    background:linear-gradient(120deg, #E4FBEC, #D3F8E2);
+    border-color:var(--lime);
+    color:#136B3E;
+    font-weight:800;
+    animation:bounceCorrect .4s ease;
+  }
+  .choice.wrong{
+    background:linear-gradient(120deg, #FFE7E9, #FFD9DE);
+    border-color:var(--hot-pink);
+    color:#B0154A;
+    font-weight:800;
+    animation:shakeWrong .4s ease;
+  }
+  .choice.disabled{ pointer-events:none; opacity:.85; }
+  .feedback-banner{
+    text-align:center;
+    font-weight:800;
+    font-size:1.05rem;
+    padding:10px;
+    border-radius:14px;
+    margin-bottom:10px;
+  }
+  .feedback-banner.good{ background:#E4FBEC; color:#136B3E; }
+  .feedback-banner.bad{ background:#FFE7E9; color:#B0154A; }
+  .explain-box{
+    background:#FFF6DA;
+    border:2px dashed var(--sun);
+    border-radius:14px;
+    padding:13px 15px;
+    font-size:.92rem;
+    line-height:1.65;
+    margin-top:6px;
+    margin-bottom:6px;
+  }
+  /* --- Result screen --- */
+  .confetti-wrap{
+    position:relative;
+    height:0;
+    overflow:visible;
+  }
+  .confetti-piece{
+    position:absolute;
+    top:-10px;
+    width:9px; height:14px;
+    border-radius:2px;
+    animation:confettiFall 2.2s ease-in forwards;
+  }
+  .score-circle{
+    width:160px;height:160px;
+    border-radius:50%;
+    margin:6px auto 14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    box-shadow:0 8px 0 rgba(0,0,0,.12);
+    border:5px solid #fff;
+  }
+  .score-circle .big{ font-size:2.3rem; font-weight:900; line-height:1; }
+  .score-circle .small{ font-size:.82rem; opacity:.95; margin-top:4px; font-weight:700; }
+  .pass-tag{
+    text-align:center;
+    font-weight:900;
+    font-size:1.3rem;
+    margin-bottom:4px;
+  }
+  .pass-emoji{ font-size:2.6rem; display:block; animation:wiggleEmoji 1.4s ease-in-out infinite; }
+  .catbar-row{
+    margin-bottom:14px;
+    background:#FBF9FF;
+    border-radius:14px;
+    padding:10px 14px;
+  }
+  .catbar-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:.86rem;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .catbar-bg{
+    height:11px;
+    background:#EDE4FB;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .catbar-fill{ height:100%; border-radius:999px; }
+  .review-item{
+    border-top:2px dashed #EDE4FB;
+    padding:16px 0;
+  }
+  .review-item:first-child{ border-top:none; }
+  .review-q{ font-weight:800; margin-bottom:8px; }
+  .review-your{ color:var(--hot-pink); font-size:.92rem; margin-bottom:4px; font-weight:700; }
+  .review-correct{ color:#136B3E; font-size:.92rem; margin-bottom:8px; font-weight:700; }
+  .hidden{ display:none !important; }
+  .home-link{
+    text-align:center;
+    color:var(--muted);
+    font-size:.85rem;
+    margin-top:8px;
+    font-weight:600;
+  }
+  .fun-fact{
+    background:linear-gradient(120deg, #E9F7FF, #F1EBFF);
+    border-radius:16px;
+    padding:14px 16px;
+    font-size:.9rem;
+    line-height:1.6;
+    margin-top:4px;
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+  }
+  .fun-fact .emoji{ font-size:1.4rem; flex-shrink:0; }
+  .bet-chip{
+    background:linear-gradient(145deg, #fff, #F3EEFF);
+    border:3px solid var(--grape);
+    color:var(--grape);
+    font-weight:900;
+    font-size:.92rem;
+    padding:11px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 4px 0 #D9C8FF;
+    transition:transform .08s;
+  }
+  .bet-chip:active{ transform:translateY(3px); box-shadow:0 1px 0 #D9C8FF; }
+  .bet-chip.allin{
+    background:linear-gradient(145deg, var(--sun), #FF8A3D);
+    border-color:#E06A00;
+    color:#5A2E00;
+    box-shadow:0 4px 0 #C25400;
+  }
+  .coin-delta{
+    display:inline-block;
+    font-weight:900;
+    font-size:1rem;
+    margin-left:6px;
+  }
+  .coin-summary-card{
+    display:flex;
+    justify-content:space-around;
+    text-align:center;
+    background:linear-gradient(120deg,#FFF6DA,#FFE9C2);
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:14px;
+  }
+  .coin-summary-card .num{ font-size:1.4rem; font-weight:900; }
+  .coin-summary-card .lbl{ font-size:.78rem; color:var(--muted); font-weight:700; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="mascot">🚗💨</span>
+  <h1>ติวเข้มสอบใบขับขี่ 2569</h1>
+  <p>เล่นสนุก ได้ความรู้ · 50 ข้อจำลอง · ผ่านที่ 90%</p>
+</header>
+
+<div class="wrap">
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="card" style="text-align:center;">
+    <span style="font-size:2.6rem;">🎰</span>
+    <h3 style="margin:8px 0 4px;">เข้าสู่ระบบผู้เล่น</h3>
+    <p style="color:var(--muted); font-size:.88rem; margin-top:0;">ตั้งชื่อเล่นเพื่อเก็บเหรียญและสถิติไว้ในเครื่องนี้ — เปิดเล่นครั้งหน้าใช้ชื่อเดิมแล้วเหรียญจะกลับมาเหมือนเดิม</p>
+    <input id="loginNickInput" type="text" placeholder="ชื่อเล่นของคุณ" maxlength="14"
+      style="width:100%; padding:13px; border-radius:12px; border:2px solid #EDE4FB; font-size:1.05rem; text-align:center; margin-bottom:12px;">
+    <button class="start-btn" onclick="doLogin()">🚪 เข้าเกม</button>
+    <p id="loginHint" class="hidden" style="color:var(--lime); font-weight:800; margin-top:10px;"></p>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card hidden">
+    <div id="playerBar" style="display:flex; justify-content:space-between; align-items:center; background:linear-gradient(120deg,#FFF6DA,#FFE9C2); border-radius:14px; padding:10px 14px; margin-bottom:14px; font-weight:800;">
+      <span id="welcomeText">👋 สวัสดี</span>
+      <span id="coinBalanceText">🪙 500</span>
+    </div>
+    <p style="margin-top:0; font-size:1.02rem;">🎮 พร้อมลุยยัง? ชุดนี้จัดเต็ม <b>5 หมวดสี</b> คละกันสนุกๆ ไม่มีน่าเบื่อ:</p>
+    <div>
+      <span class="cat-pill"><span class="emoji">🚦</span>กฎหมายจราจรทางบก</span>
+      <span class="cat-pill"><span class="emoji">📋</span>กฎหมายรถยนต์</span>
+      <span class="cat-pill"><span class="emoji">🛑</span>ป้ายบังคับ</span>
+      <span class="cat-pill"><span class="emoji">🔧</span>เครื่องยนต์ & บำรุงรักษา</span>
+      <span class="cat-pill"><span class="emoji">🎲</span>หมวดอื่นๆ คละ</span>
+    </div>
+    <div class="fun-fact" style="margin-top:14px;">
+      <span class="emoji">🃏</span>
+      <span>ก่อนตอบแต่ละข้อ ต้อง<b>เดิมพันเหรียญมั่นใจ</b>ก่อนว่าจะตอบถูก — เช็ค (ไม่เสี่ยง) หรือเดิมพัน 10/25/50/หมดหน้าตัก ตอบถูกได้เหรียญคืนเพิ่ม ตอบผิดเสียเหรียญตามที่วาง ยิ่งมั่นใจสูงยิ่งได้เยอะ แต่เสี่ยงเจ็บหนักถ้าพลาด!</span>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">🚀 เริ่มเกมทำข้อสอบคนเดียว</button>
+    <button class="secondary-btn" onclick="showMpLobby()">🤝 เล่นแข่งกับเพื่อน 2 คน</button>
+  </div>
+
+  <!-- MULTIPLAYER LOBBY -->
+  <div id="mpLobbyScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span style="font-size:2.2rem;">🤝</span>
+      <h3 style="margin:8px 0 4px;">เล่นแข่งกับเพื่อน</h3>
+      <p style="color:var(--muted); font-size:.88rem; margin-top:0;">ทั้งสองฝั่งจะได้ข้อสอบชุดเดียวกัน 50 ข้อ แข่งกันเก็บคะแนนแบบเรียลไทม์!</p>
+      <input id="nickInput" type="text" placeholder="ตั้งชื่อเล่นของคุณ" maxlength="12"
+        style="width:100%; padding:12px; border-radius:12px; border:2px solid #EDE4FB; font-size:1rem; text-align:center; margin-bottom:10px;">
+      <button class="start-btn" onclick="createRoom()">🎲 สร้างห้องใหม่</button>
+      <div style="margin:14px 0; color:var(--muted); font-weight:700;">— หรือ —</div>
+      <input id="joinCodeInput" type="text" placeholder="กรอกรหัสห้องเพื่อน เช่น TH1234" maxlength="8"
+        style="width:100%; padding:12px; border-radius:12px; border:2px solid #EDE4FB; font-size:1rem; text-align:center; margin-bottom:10px; text-transform:uppercase;">
+      <button class="secondary-btn" onclick="joinRoom()">🔑 เข้าร่วมห้องเพื่อน</button>
+      <button class="secondary-btn" style="border-color:var(--muted); color:var(--muted);" onclick="backToStart()">‹ กลับ</button>
+    </div>
+  </div>
+
+  <!-- MULTIPLAYER WAIT -->
+  <div id="mpWaitScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span style="font-size:2.4rem;" id="mpWaitEmoji">⏳</span>
+      <h3 id="mpWaitTitle" style="margin:8px 0 4px;">กำลังสร้างห้อง...</h3>
+      <div id="roomCodeBox" class="hidden" style="margin:14px 0;">
+        <div style="font-size:.85rem; color:var(--muted); font-weight:700;">ส่งรหัสนี้ให้เพื่อน</div>
+        <div id="roomCodeText" style="font-size:2.2rem; font-weight:900; letter-spacing:3px; color:var(--grape); margin-top:4px;">----</div>
+      </div>
+      <p id="mpStatusText" style="color:var(--muted); font-size:.92rem;">รอสักครู่นะ...</p>
+      <button id="mpStartBtn" class="start-btn hidden" onclick="mpBroadcastStart()">🚀 เริ่มเกมพร้อมกัน!</button>
+      <button class="secondary-btn" style="border-color:var(--muted); color:var(--muted);" onclick="backToStart()">‹ ยกเลิก</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="progress-row">
+      <span id="qCounter">ข้อ 1 / 50</span>
+      <span id="streakBadge" class="streak-badge hidden">🔥 คอมโบ x0</span>
+      <span id="coinLiveText">🪙 500</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div id="opponentRow" class="hidden" style="display:flex; justify-content:space-between; align-items:center; background:#fff; border-radius:12px; padding:8px 14px; margin-bottom:14px; border:2px solid #EDE4FB; font-size:.85rem; font-weight:700;">
+      <span id="opponentName">🧑‍🤝‍🧑 เพื่อน</span>
+      <span id="opponentStatus">กำลังทำข้อ 1</span>
+      <span id="opponentBetInfo">🃏 -</span>
+      <span id="opponentScore">🪙 500</span>
+    </div>
+
+    <div class="card">
+      <div id="qCat" class="q-cat">หมวด</div>
+      <div id="qText" class="q-text">คำถาม</div>
+
+      <div id="betRow">
+        <div style="font-size:.88rem; font-weight:800; color:var(--grape); margin-bottom:8px;">🃏 มั่นใจแค่ไหน? เดิมพันก่อนดูตัวเลือก:</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+          <button class="bet-chip" onclick="placeBet(0)">👀 เช็ค (0)</button>
+          <button class="bet-chip" onclick="placeBet(10)">🪙 10</button>
+          <button class="bet-chip" onclick="placeBet(25)">🪙 25</button>
+          <button class="bet-chip" onclick="placeBet(50)">🪙 50</button>
+          <button class="bet-chip allin" onclick="placeBetAllIn()">🔥 หมดหน้าตัก</button>
+        </div>
+      </div>
+
+      <div id="choicesBox" class="hidden"></div>
+      <div id="feedbackBanner" class="feedback-banner hidden"></div>
+      <div id="explainBox" class="explain-box hidden"></div>
+      <button id="nextBtn" class="next-btn hidden" onclick="nextQuestion()">ข้อถัดไป ➜</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="confetti-wrap" id="confettiWrap"></div>
+    <div id="mpResultCard" class="card hidden" style="text-align:center;">
+      <span style="font-size:2.4rem;" id="mpWinnerEmoji">🏁</span>
+      <h3 id="mpWinnerText" style="margin:8px 0 14px;">สรุปผลการแข่งขัน</h3>
+      <div style="display:flex; justify-content:space-around; align-items:center;">
+        <div>
+          <div style="font-size:.85rem; color:var(--muted); font-weight:700;">คุณ</div>
+          <div id="mpMyScore" style="font-size:1.8rem; font-weight:900; color:var(--grape);">0</div>
+        </div>
+        <div style="font-size:1.4rem; font-weight:900; color:var(--muted);">VS</div>
+        <div>
+          <div id="mpOppLabel" style="font-size:.85rem; color:var(--muted); font-weight:700;">เพื่อน</div>
+          <div id="mpOppScore" style="font-size:1.8rem; font-weight:900; color:var(--hot-pink);">0</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <span id="passEmoji" class="pass-emoji">🏆</span>
+      <div id="passTag" class="pass-tag"></div>
+      <div id="scoreCircle" class="score-circle">
+        <div class="big" id="scoreBig">0/50</div>
+        <div class="small" id="scorePct">0%</div>
+      </div>
+      <p style="color:var(--muted); font-size:.88rem; margin:0; font-weight:600;">เกณฑ์ผ่านคือ 45/50 คะแนน (90%)</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">🃏 สรุปเหรียญเดิมพัน</h3>
+      <div class="coin-summary-card">
+        <div><div class="num" id="coinStartNum">0</div><div class="lbl">เหรียญตอนเริ่ม</div></div>
+        <div><div class="num" id="coinDeltaNum">+0</div><div class="lbl">ได้/เสียรอบนี้</div></div>
+        <div><div class="num" id="coinEndNum">0</div><div class="lbl">เหรียญคงเหลือ</div></div>
+      </div>
+      <p style="color:var(--muted); font-size:.85rem; text-align:center; margin:0;">เดิมพันสูงตอนมั่นใจ เดิมพันต่ำ/เช็คตอนไม่ชัวร์ กลยุทธ์นี้ช่วยกันเหรียญหมดจากข้อที่เดามั่ว 🎯</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">🎯 สรุปคะแนนตามหมวด</h3>
+      <div id="catSummary"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">📚 ข้อที่ตอบผิด — พร้อมคำอธิบาย</h3>
+      <div id="wrongReview"></div>
+      <p id="noWrong" class="hidden" style="color:#136B3E; font-weight:800; text-align:center; font-size:1.05rem;">🎉 ไม่มีข้อผิดเลย เทพมาก!</p>
+    </div>
+
+    <button id="retryWrongBtn" class="secondary-btn hidden" onclick="retryWrongOnly()">🎯 ซ้อมเฉพาะข้อที่ยังไม่แม่น</button>
+    <button class="restart-btn" onclick="restartQuiz()">🔄 ทำข้อสอบชุดใหม่ทั้งหมดอีกครั้ง</button>
+    <p class="home-link">สุ่มข้อและลำดับคำตอบใหม่ทุกครั้งที่กดเริ่ม</p>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+// ---------- QUESTION BANK ----------
+// cat codes: traffic = กฎหมายจราจรทางบก, car = กฎหมายรถยนต์, sign = ป้ายบังคับ, maint = เครื่องยนต์/บำรุงรักษา, other = หมวดอื่นๆคละ
+const bank = [
+// ===== กฎหมายจราจรทางบก (traffic) =====
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อถึงทางแยกที่ไม่มีสัญญาณไฟและไม่มีป้ายควบคุม ใครควรไปก่อน", choices:["รถที่มาถึงก่อน","รถที่อยู่ทางด้านขวามือของอีกฝ่าย","รถคันที่ใหญ่กว่า","รถที่บีบแตรก่อน"], correct:1, why:"กฎพื้นฐานของทางแยกที่ไม่มีสัญญาณควบคุมคือ ต้องให้รถที่มาทางด้านขวามือของตนไปก่อนเสมอ เพราะถือว่าเป็นฝ่ายที่มีสิทธิ์ทางมากกว่า ไม่ใช่ดูจากใครมาถึงก่อนหรือขนาดรถ"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"ห้ามจอดรถในระยะเท่าใดจากทางร่วมทางแยก", choices:["3 เมตร","5 เมตร","10 เมตร","15 เมตร"], correct:2, why:"กฎหมายกำหนดห้ามจอดรถในระยะ 10 เมตรจากทางร่วมทางแยก เพื่อไม่ให้บดบังทัศนวิสัยของรถที่กำลังเลี้ยวเข้าออก หากจอดใกล้กว่านี้ถือว่าผิดกฎหมาย"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"ไฟจราจรสัญญาณเหลืองกะพริบ หมายถึงอะไร", choices:["ให้หยุดรถทันที","ให้ชะลอความเร็วและระมัดระวัง","ให้เร่งความเร็วผ่านไปเลย","ใช้เฉพาะเวลากลางคืนเท่านั้น"], correct:1, why:"ไฟเหลืองกะพริบเป็นการเตือนให้ผู้ขับขี่ชะลอความเร็วและมองรอบด้านอย่างระมัดระวังก่อนผ่านจุดนั้น ต่างจากไฟแดงกะพริบที่ต้องหยุดสนิทก่อนแล้วค่อยไปต่อ"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อขับถึงทางม้าลายที่ไม่มีสัญญาณไฟ แต่มีคนกำลังจะข้าม ควรทำอย่างไร", choices:["ขับผ่านไปตามปกติเพราะไม่มีไฟแดง","บีบแตรเตือนแล้วขับต่อ","ลดความเร็วและหยุดให้คนข้ามไปก่อน","เร่งความเร็วให้พ้นก่อนที่คนจะเดินถึง"], correct:2, why:"กฎหมายบังคับให้ผู้ขับขี่ต้องหยุดให้คนข้ามทางม้าลายก่อนเสมอ แม้จะไม่มีสัญญาณไฟ หากฝ่าฝืนมีโทษปรับ และเป็นสาเหตุอุบัติเหตุร้ายแรงที่เกิดขึ้นบ่อย"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"การขับรถสวนทิศทางที่กำหนดไว้ (ย้อนศร) บนถนนทางเดียว ถือว่าอย่างไร", choices:["ไม่ผิดถ้าไม่มีรถคันอื่น","ผิดกฎจราจรและมีโทษปรับ","ผิดเฉพาะเวลากลางวัน","อนุโลมได้ถ้าเป็นทางลัด"], correct:1, why:"การขับสวนทางในถนนที่กำหนดทิศทางเดินรถทางเดียวถือเป็นความผิดตามกฎหมายจราจรเสมอ ไม่ว่าจะมีรถคันอื่นอยู่หรือไม่ เพราะเป็นสาเหตุสำคัญของอุบัติเหตุประสานงา"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อขับรถอยู่ในวงเวียน (Roundabout) รถฝ่ายใดมีสิทธิ์ไปก่อน", choices:["รถที่กำลังจะเข้าวงเวียน","รถที่อยู่ในวงเวียนอยู่แล้ว","รถที่มาจากทางหลัก","ให้บีบแตรตกลงกันเอง"], correct:1, why:"หลักการของวงเวียนคือรถที่หมุนอยู่ในวงเวียนแล้วมีสิทธิ์ไปก่อนเสมอ ส่วนรถที่จะเข้าวงเวียนใหม่ต้องชะลอและให้ทางก่อนเข้า"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"การแซงรถคันอื่นทางด้านซ้าย โดยทั่วไปถือว่าอย่างไร", choices:["ทำได้เสมอถ้าช่องซ้ายว่าง","ห้ามโดยเด็ดขาด ยกเว้นบางกรณี เช่น รถคันหน้าจะเลี้ยวขวาหรือถนนมีหลายช่องทางเดียวกัน","ทำได้เฉพาะตอนกลางคืน","ทำได้ถ้าขับความเร็วเท่ากัน"], correct:1, why:"โดยหลักแล้วห้ามแซงซ้ายเพราะเสี่ยงอันตราย ยกเว้นกรณีเฉพาะ เช่น รถคันหน้ากำลังจะเลี้ยวขวาและเปิดทางซ้ายว่าง หรือถนนมีหลายช่องจราจรไปทิศทางเดียวกันซึ่งถือเป็นการเปลี่ยนช่องทางไม่ใช่การแซง"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อพบรถพยาบาลหรือรถดับเพลิงเปิดไฟวับวาบและไซเรนตามหลังมา ควรทำอย่างไร", choices:["เร่งความเร็วหนีไปก่อน","หยุดรถกลางถนนทันที","ชะลอความเร็วและหลบให้ทางอย่างปลอดภัย","ขับต่อไปตามปกติ"], correct:2, why:"กฎหมายกำหนดให้ผู้ขับขี่ต้องหลีกทางให้รถฉุกเฉินที่เปิดสัญญาณไฟและไซเรน โดยชะลอความเร็วและหลบไปด้านข้างอย่างปลอดภัย การกีดขวางมีทั้งความผิดทางกฎหมายและอาจเป็นอันตรายถึงชีวิตผู้ป่วย"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"ระยะห่างที่ปลอดภัยระหว่างรถคันหน้ากับรถของเรา ควรพิจารณาจากอะไรเป็นหลัก", choices:["ระยะที่ตนพอใจ","ระยะที่เพียงพอให้เบรกหยุดได้ทันตามความเร็วที่ขับ","ระยะ 1 เมตรเสมอไม่ว่าความเร็วเท่าใด","ไม่มีข้อกำหนด ขับตามสบาย"], correct:1, why:"ระยะห่างที่ปลอดภัยต้องคำนวณจากความเร็วที่ขับ ยิ่งขับเร็วต้องเว้นระยะมากขึ้น เพื่อให้มีเวลาเบรกหยุดรถได้ทันหากรถคันหน้าเบรกกะทันหัน"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"การกลับรถบริเวณใดที่กฎหมายห้ามโดยเด็ดขาด", choices:["ถนนที่มีเกาะกลาง","สะพานและทางร่วมทางแยก","ถนนสองเลนสวนกัน","ถนนในหมู่บ้าน"], correct:1, why:"กฎหมายห้ามกลับรถบนสะพานและบริเวณทางร่วมทางแยกโดยเด็ดขาด เพราะเป็นจุดที่มีการจราจรซับซ้อนและเสี่ยงเกิดอุบัติเหตุรุนแรงสูง"},
+// ===== กฎหมายรถยนต์ (car) =====
+{cat:"car", catName:"กฎหมายรถยนต์", q:"ผู้ขอรับใบขับขี่รถยนต์ส่วนบุคคลต้องมีอายุอย่างน้อยเท่าใด", choices:["15 ปี","18 ปี","20 ปี","25 ปี"], correct:1, why:"พ.ร.บ. รถยนต์กำหนดให้ผู้ขอใบขับขี่รถยนต์ส่วนบุคคลต้องมีอายุ 18 ปีบริบูรณ์ขึ้นไป ส่วนรถจักรยานยนต์ขนาดไม่เกิน 110 ซีซี อายุ 15 ปีขึ้นไปก็ขอได้"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"เมื่อใบขับขี่สูญหาย ต้องไปยื่นขอใบแทนภายในกี่วัน", choices:["7 วัน","15 วัน","30 วัน","45 วัน"], correct:2, why:"กฎหมายกำหนดให้ผู้ที่ใบขับขี่สูญหายหรือชำรุด ต้องยื่นคำขอใบแทนภายใน 30 วันนับจากวันที่ทราบว่าสูญหาย หากปล่อยเกินกำหนดอาจมีปัญหาเมื่อถูกตรวจสอบ"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"ใบขับขี่ชั่วคราวที่ออกให้ครั้งแรก ใช้ขับรถได้ในพื้นที่ใด", choices:["เฉพาะจังหวัดที่ขอ","ได้ทั่วประเทศไทย","เฉพาะกรุงเทพมหานคร","เฉพาะถนนสายหลัก"], correct:1, why:"ใบขับขี่ชั่วคราว (อายุ 2 ปี) สามารถใช้ขับรถได้ทั่วประเทศไทย ไม่ได้จำกัดเฉพาะจังหวัดที่ยื่นขอ เมื่อครบกำหนดสามารถยื่นเปลี่ยนเป็นใบขับขี่แบบ 5 ปีได้"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"รถที่ไม่ติดแผ่นป้ายทะเบียน หรือติดในตำแหน่งที่มองเห็นไม่ชัดเจน มีความผิดอย่างไร", choices:["ไม่มีความผิดถ้าไม่ได้ตั้งใจ","มีโทษปรับตามกฎหมายรถยนต์","ตักเตือนด้วยวาจาเท่านั้น","ยึดใบขับขี่ทันที"], correct:1, why:"ตามกฎหมายว่าด้วยรถยนต์ ผู้ที่ไม่ติดแผ่นป้ายทะเบียน หรือติดในลักษณะที่มองเห็นไม่ชัดเจน มีความผิดและถูกปรับตามที่กฎหมายกำหนด เพราะป้ายทะเบียนใช้ระบุตัวตนรถในการบังคับใช้กฎหมาย"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"เมื่อโอนเปลี่ยนเจ้าของรถ ต้องแจ้งต่อนายทะเบียนภายในกี่วัน", choices:["7 วัน","15 วัน","30 วัน","60 วัน"], correct:1, why:"กฎหมายกำหนดให้ผู้โอนและผู้รับโอนต้องแจ้งการเปลี่ยนแปลงเจ้าของรถต่อนายทะเบียนภายใน 15 วันนับจากวันโอน หากไม่แจ้งอาจมีปัญหาเรื่องความรับผิดในอนาคต เช่น ค่าปรับหรือคดีที่เกี่ยวข้องกับรถ"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"รถยนต์ที่จดทะเบียนมาแล้วเกิน 7 ปี ต้องทำอย่างไรก่อนต่อภาษีประจำปี", choices:["ไม่ต้องทำอะไรเพิ่มเติม","ต้องนำรถเข้าตรวจสภาพที่ ตรอ. ก่อน","ต้องเปลี่ยนป้ายทะเบียนใหม่","ต้องขายรถทิ้ง"], correct:1, why:"รถยนต์ที่มีอายุเกิน 7 ปีนับแต่จดทะเบียนครั้งแรก ต้องผ่านการตรวจสภาพรถจากสถานตรวจสภาพรถเอกชน (ตรอ.) ก่อนจึงจะต่อภาษีประจำปีได้ทุกปี"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"พ.ร.บ. คุ้มครองผู้ประสบภัยจากรถ มีความสำคัญอย่างไร", choices:["เป็นประกันภาคสมัครใจ ไม่มีผลบังคับ","เป็นประกันภาคบังคับที่รถทุกคันต้องมี ให้ความคุ้มครองค่ารักษาเบื้องต้นโดยไม่ต้องพิสูจน์ถูกผิด","ใช้แทนใบขับขี่ได้","จ่ายเฉพาะกรณีรถชนกันเท่านั้น"], correct:1, why:"พ.ร.บ. คุ้มครองผู้ประสบภัยจากรถเป็นประกันภาคบังคับตามกฎหมาย รถทุกคันต้องมี ให้ความคุ้มครองค่ารักษาพยาบาลเบื้องต้นแก่ผู้ประสบภัยทุกฝ่ายโดยไม่ต้องรอพิสูจน์ว่าใครผิด"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"หากใบขับขี่หมดอายุเกิน 1 ปีแล้ว ต้องดำเนินการอย่างไร", choices:["ต่ออายุได้ทันทีเหมือนปกติ","ต้องสอบข้อเขียนใหม่", "ต้องสอบทั้งข้อเขียนและสอบขับใหม่ทั้งหมด","ใบขับขี่ยังใช้ได้ตลอดชีพ"], correct:1, why:"หากใบขับขี่หมดอายุเกิน 1 ปีแต่ไม่เกิน 3 ปี ต้องสอบข้อเขียนใหม่ก่อนจึงจะต่ออายุได้ แต่ถ้าหมดอายุเกิน 3 ปี ต้องสอบข้อเขียน สอบขับ และอบรมใหม่ทั้งหมด"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"การดัดแปลงสภาพรถ เช่น เปลี่ยนเครื่องยนต์หรือเปลี่ยนสีรถทั้งคัน ต้องทำอย่างไร", choices:["ทำได้เลยไม่ต้องแจ้งใคร","ต้องแจ้งต่อสำนักงานขนส่งก่อนหรือหลังดำเนินการตามที่กฎหมายกำหนด","ต้องขายรถแล้วซื้อใหม่","ทำได้เฉพาะช่างที่มีใบอนุญาตเท่านั้นโดยไม่ต้องแจ้งขนส่ง"], correct:1, why:"การดัดแปลงสภาพรถในลักษณะเปลี่ยนแปลงสาระสำคัญ เช่น เครื่องยนต์หรือสี ต้องแจ้งต่อสำนักงานขนส่งเพื่อปรับปรุงข้อมูลทะเบียนให้ตรงกับสภาพรถจริง มิเช่นนั้นจะถือว่าข้อมูลทะเบียนไม่ตรงกับสภาพรถ"},
+// ===== ป้ายบังคับ (sign) =====
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้าย 8 เหลี่ยม พื้นแดง มีตัวอักษร \"หยุด\" สีขาว หมายถึงอะไร", choices:["ชะลอความเร็วแล้วผ่านไปได้เลย","หยุดรถให้สนิทก่อน มองให้ปลอดภัยแล้วจึงไปต่อ","ห้ามเข้าเส้นทางนี้เด็ดขาด","เตือนว่าข้างหน้ามีทางแยก"], correct:1, why:"ป้ายหยุด (Stop Sign) เป็นป้ายบังคับรูป 8 เหลี่ยม บังคับให้ผู้ขับขี่ต้องหยุดรถสนิทก่อนเส้นหยุดเสมอ ไม่ใช่แค่ชะลอ แล้วมองให้ปลอดภัยก่อนเคลื่อนรถต่อ"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลม พื้นน้ำเงิน มีเส้นทแยงสีแดง 2 เส้นไขว้กัน หมายถึงอะไร", choices:["ห้ามจอดรถ (แต่หยุดรับส่งได้)","ห้ามหยุดและห้ามจอดรถทุกชนิดโดยเด็ดขาด","เขตปลอดภัยสำหรับคนเดิน","ทางเลี้ยวบังคับ"], correct:1, why:"ป้ายนี้ห้ามทั้งการหยุดและการจอดรถทุกชนิด แม้แต่การหยุดเพื่อรับส่งของหรือคนก็ทำไม่ได้ ต่างจากป้ายห้ามจอด (มีเส้นทแยงเส้นเดียว) ที่ยังอนุญาตให้หยุดรับส่งได้ชั่วคราว"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลม พื้นขาว ขอบแดง มีลูกศรชี้ลงและมีกากบาททับ หมายถึงอะไร", choices:["ห้ามเลี้ยวขวา","ห้ามเข้าไปในเส้นทางนั้นโดยเด็ดขาด","ห้ามกลับรถ","ห้ามจอดรถ"], correct:1, why:"ป้ายลักษณะนี้บังคับห้ามผู้ขับขี่เข้าไปในเส้นทางที่ป้ายกำกับไว้เลย มักเจอที่ทางเข้าถนนวันเวย์ฝั่งตรงข้าม ผู้ขับขี่ต้องเปลี่ยนไปใช้เส้นทางอื่น"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลม พื้นน้ำเงิน มีลูกศรสีขาวชี้ตรงไปข้างหน้าเพียงทิศทางเดียว หมายถึงอะไร", choices:["ตรงไปได้อย่างเดียวเท่านั้น ห้ามเลี้ยว","ตรงไปหรือเลี้ยวได้ตามใจ","ห้ามตรงไป ให้เลี้ยวเท่านั้น","เป็นป้ายเตือนทางตรง ไม่ใช่ป้ายบังคับ"], correct:0, why:"ป้ายบังคับพื้นสีน้ำเงินที่มีลูกศรชี้ทิศทางเดียว หมายถึงบังคับให้ต้องไปในทิศทางนั้นเท่านั้น (Mandatory Direction) ไม่สามารถเลี้ยวไปทางอื่นได้ ต่างจากป้ายเตือนซึ่งเป็นรูปสามเหลี่ยมพื้นเหลือง"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"สีพื้นของป้ายบังคับส่วนใหญ่ ใช้สีอะไรเป็นหลัก", choices:["สีเหลืองหรือส้ม","สีวงกลมพื้นแดงหรือพื้นน้ำเงิน","สีเขียวเข้ม","สีดำล้วน"], correct:1, why:"ป้ายบังคับมีลักษณะเป็นวงกลม ใช้พื้นสีแดง (มักหมายถึงข้อห้ามเด็ดขาด) หรือพื้นสีน้ำเงิน (มักหมายถึงข้อบังคับให้ต้องทำ) ต่างจากป้ายเตือนที่เป็นรูปสามเหลี่ยมพื้นเหลือง และป้ายแนะนำที่เป็นสี่เหลี่ยมพื้นเขียวหรือน้ำเงิน"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นขาว ขอบแดง มีตัวเลขบอกความเร็ว หมายถึงอะไร", choices:["ความเร็วที่แนะนำ ไม่บังคับ","ความเร็วสูงสุดที่กฎหมายอนุญาตให้ขับในเส้นทางนั้น","ความเร็วต่ำสุดที่ต้องขับ","ระยะทางที่เหลือถึงจุดหมาย"], correct:1, why:"ป้ายจำกัดความเร็วเป็นป้ายบังคับ ตัวเลขที่แสดงคือความเร็วสูงสุดที่กฎหมายอนุญาตให้ขับในช่วงถนนนั้น ไม่ใช่ความเร็วที่แนะนำเฉยๆ ฝ่าฝืนมีโทษปรับ"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีรูปคนเดินสีขาว หมายถึงอะไร", choices:["ห้ามคนเดินเข้าพื้นที่นี้","บังคับให้ใช้ทางนี้เฉพาะคนเดินเท่านั้น","เขตอันตรายสำหรับคนเดิน","จุดพักรถ"], correct:1, why:"ป้ายบังคับพื้นน้ำเงินรูปคนเดินหมายถึงบังคับให้ใช้เส้นทางนั้นเฉพาะคนเดินเท้าเท่านั้น (ทางเฉพาะคนเดิน) รถทุกชนิดห้ามเข้า ต่างจากป้ายห้ามคนเดินซึ่งเป็นวงกลมพื้นแดงมีกากบาททับรูปคนเดิน"},
+// ===== เครื่องยนต์และการบำรุงรักษา (maint) =====
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"เครื่องยนต์เบนซิน 4 จังหวะ ทำงานตามลำดับใด", choices:["อัด-ดูด-ระเบิด-คาย","ดูด-อัด-ระเบิด-คาย","ดูด-ระเบิด-อัด-คาย","คาย-ดูด-อัด-ระเบิด"], correct:1, why:"เครื่องยนต์ 4 จังหวะทำงานตามลำดับ ดูดอากาศผสมเชื้อเพลิงเข้ากระบอกสูบ อัดให้แน่น จุดระเบิดเพื่อสร้างแรงขับเคลื่อน แล้วคายไอเสียออก วนซ้ำตามจังหวะนี้ตลอดการทำงาน"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"ข้อแตกต่างหลักระหว่างเครื่องยนต์เบนซินกับดีเซลคืออะไร", choices:["เบนซินใช้หัวเทียนจุดระเบิด ส่วนดีเซลใช้แรงอัดสูงจุดระเบิดเองโดยไม่มีหัวเทียน","ดีเซลใช้หัวเทียน ส่วนเบนซินไม่ใช้","ทั้งสองแบบใช้หัวเทียนเหมือนกัน","ไม่มีความแตกต่างด้านการจุดระเบิด"], correct:0, why:"เครื่องยนต์เบนซินต้องอาศัยหัวเทียนจุดประกายไฟเพื่อจุดระเบิดส่วนผสม ส่วนเครื่องยนต์ดีเซลใช้หลักการอัดอากาศจนร้อนจัดแล้วฉีดน้ำมันเข้าไปจุดระเบิดเอง จึงไม่มีหัวเทียน"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"เมื่อไฟเตือนน้ำมันเครื่องสีแดงติดขึ้นขณะขับรถ ควรทำอย่างไร", choices:["ขับต่อไปได้ตามปกติจนถึงที่หมาย","หาที่ปลอดภัยจอดและดับเครื่องตรวจสอบทันที","เร่งเครื่องให้แรงดันน้ำมันสูงขึ้น","เปิดฝากระโปรงขณะขับ"], correct:1, why:"ไฟเตือนน้ำมันเครื่องสีแดงหมายถึงระบบหล่อลื่นมีปัญหาร้ายแรง เช่น น้ำมันเครื่องพร่องหรือแรงดันตก หากฝืนขับต่อเครื่องยนต์อาจน็อกเสียหายทันที ต้องจอดดับเครื่องตรวจสอบโดยเร็วที่สุด"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"ระบบระบายความร้อนของเครื่องยนต์ทำหน้าที่อะไร", choices:["เพิ่มกำลังเครื่องยนต์","ป้องกันเครื่องยนต์ร้อนจัดเกินไป (Overheat)","ช่วยประหยัดน้ำมัน","ลดเสียงเครื่องยนต์"], correct:1, why:"ระบบระบายความร้อน ประกอบด้วยหม้อน้ำและน้ำยาหล่อเย็น ทำหน้าที่ดึงความร้อนออกจากเครื่องยนต์ขณะทำงาน ป้องกันไม่ให้เครื่องยนต์ร้อนจัดจนเสียหาย หากน้ำหล่อเย็นพร่องบ่อยควรตรวจสอบรอยรั่ว"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"ลมยางที่อ่อนเกินไปจะส่งผลอย่างไร", choices:["ทำให้ประหยัดน้ำมันมากขึ้น","ทำให้สิ้นเปลืองน้ำมัน ยางสึกเร็ว และเสี่ยงยางระเบิดเมื่อขับเร็ว","ไม่มีผลใดๆ ต่อการขับขี่","ทำให้เบรกดีขึ้น"], correct:1, why:"ลมยางอ่อนทำให้พื้นที่สัมผัสถนนมากขึ้นผิดปกติ ส่งผลให้สิ้นเปลืองน้ำมัน ยางสึกเร็วผิดปกติ และเสี่ยงเกิดความร้อนสะสมจนยางระเบิดโดยเฉพาะเมื่อขับความเร็วสูงหรือเดินทางไกล ควรเช็กลมยางอย่างน้อยสัปดาห์ละครั้ง"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"สัญญาณที่บอกว่าผ้าเบรกใกล้หมดอายุใช้งาน คือข้อใด", choices:["เครื่องยนต์มีเสียงดังผิดปกติ","มีเสียงเอี๊ยดดังขณะเบรก","น้ำมันเครื่องเปลี่ยนสี","ไฟหน้ารถหรี่ลง"], correct:1, why:"เมื่อผ้าเบรกบางใกล้หมด แถบโลหะเตือนที่ติดตั้งไว้จะสัมผัสกับจานเบรกและเกิดเสียงเอี๊ยดดังขณะเบรก เป็นสัญญาณเตือนให้รีบนำรถไปเปลี่ยนผ้าเบรกก่อนที่ระบบเบรกจะเสียหายมากขึ้น"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"ก่อนออกเดินทางไกล ควรตรวจสอบสิ่งใดเป็นลำดับต้นๆ", choices:["สีรถและความสะอาดภายนอกเท่านั้น","ระดับน้ำมันเครื่อง น้ำในหม้อน้ำ ลมยาง และระบบเบรก","เฉพาะน้ำมันเชื้อเพลิงอย่างเดียว","ไม่จำเป็นต้องตรวจอะไรถ้ารถยังใหม่"], correct:1, why:"ก่อนเดินทางไกลควรตรวจสอบระบบสำคัญที่มีผลต่อความปลอดภัยโดยตรง ได้แก่ระดับน้ำมันเครื่อง น้ำในหม้อน้ำ ลมยางและสภาพดอกยาง รวมถึงระบบเบรก เพื่อลดความเสี่ยงรถเสียหรือเกิดอุบัติเหตุกลางทาง"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"หลังขับรถลุยน้ำท่วมขัง ควรทำอย่างไรเพื่อให้เบรกกลับมาทำงานเป็นปกติ", choices:["จอดรถทันทีแล้วปล่อยตากแดด","ขับช้าๆ พร้อมย้ำเบรกเบาๆ เพื่อไล่น้ำออกจากผ้าเบรก","เร่งเครื่องแรงๆ เพื่อให้แห้งเร็ว","ไม่ต้องทำอะไร เบรกจะกลับมาเองในวันถัดไป"], correct:1, why:"น้ำที่เกาะติดผ้าเบรกและจานเบรกทำให้แรงเสียดทานลดลง เบรกจะหน่วงช้ากว่าปกติ วิธีแก้คือขับช้าๆ แล้วย้ำเบรกเบาๆ เป็นระยะ ความร้อนจากการเสียดสีจะช่วยไล่น้ำออกจนเบรกกลับมาทำงานปกติ"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"แบตเตอรี่รถยนต์ที่เสื่อมสภาพ มักแสดงอาการอย่างไร", choices:["สตาร์ตติดง่ายกว่าเดิม","สตาร์ตติดยาก เสียงสตาร์ตช้าลง และไฟหน้าหรี่ลง","เครื่องยนต์แรงขึ้น","ไม่มีอาการใดๆ ให้สังเกต"], correct:1, why:"แบตเตอรี่ที่เสื่อมสภาพจะจ่ายกระแสไฟได้น้อยลง ทำให้สตาร์ตเครื่องยนต์ติดยากขึ้น เสียงมอเตอร์สตาร์ตหมุนช้าลงผิดปกติ และระบบไฟฟ้าอื่นๆ เช่นไฟหน้าอาจหรี่ลงเมื่อสตาร์ต ควรเปลี่ยนก่อนแบตหมดกะทันหันกลางทาง"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"ไส้กรองอากาศที่สกปรกมากจะส่งผลต่อเครื่องยนต์อย่างไร", choices:["เครื่องยนต์แรงขึ้นเพราะอากาศเข้าได้มากขึ้น","เครื่องยนต์กินน้ำมันมากขึ้นและเร่งไม่ขึ้น","ไม่มีผลต่อการทำงานของเครื่องยนต์","ทำให้เครื่องยนต์เย็นลง"], correct:1, why:"ไส้กรองอากาศสกปรกจะกีดขวางอากาศที่ไหลเข้าสู่ห้องเผาไหม้ ทำให้ส่วนผสมของอากาศกับเชื้อเพลิงไม่สมบูรณ์ ส่งผลให้เครื่องยนต์กินน้ำมันมากขึ้น กำลังตก และเร่งความเร็วได้ไม่เต็มที่ ควรเปลี่ยนตามระยะที่กำหนด"},
+// ===== หมวดอื่นๆ คละ (other) =====
+{cat:"other", catName:"มารยาทและจิตสำนึก", q:"เมื่อขับรถผ่านเขตโรงเรียนในช่วงเวลาเข้า-เลิกเรียน ควรปฏิบัติอย่างไร", choices:["ขับเร็วเพื่อรีบผ่านให้พ้นจุดเสี่ยง","ลดความเร็วลง ไม่บีบแตรพร่ำเพรื่อ และระวังเด็กข้ามถนน","ขับตามปกติเหมือนถนนทั่วไป","เปิดไฟสูงเพื่อให้เห็นชัดขึ้น"], correct:1, why:"เขตโรงเรียนมีเด็กนักเรียนเดินและข้ามถนนตลอดช่วงเวลาเข้า-เลิกเรียน ผู้ขับขี่ต้องลดความเร็วลงอย่างเห็นได้ชัด งดบีบแตรที่อาจทำให้เด็กตกใจ และระมัดระวังเป็นพิเศษ"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"เทคนิคการขับเข้าโค้งที่ปลอดภัยที่สุดคือข้อใด", choices:["เร่งความเร็วเพื่อผ่านโค้งให้เร็วที่สุด","ชะลอความเร็วก่อนเข้าโค้ง รักษาความเร็วสม่ำเสมอระหว่างโค้ง แล้วค่อยเร่งหลังออกโค้ง","เบรกกะทันหันขณะอยู่กลางโค้ง","รักษาความเร็วเดิมตลอดไม่ว่าจะเข้าหรือออกโค้ง"], correct:1, why:"หลักการขับโค้งอย่างปลอดภัยคือ ชะลอก่อนเข้าโค้ง รักษาความเร็วให้สม่ำเสมอระหว่างอยู่ในโค้ง แล้วจึงเร่งความเร็วหลังพ้นโค้งไปแล้ว การเบรกกะทันหันขณะอยู่ในโค้งจะทำให้รถเสียการทรงตัวได้ง่าย"},
+{cat:"other", catName:"ป้ายเตือน", q:"ป้ายรูปสามเหลี่ยม พื้นเหลือง มีรูปกวางสีดำ หมายถึงอะไร", choices:["เขตห้ามล่าสัตว์","เตือนระวังสัตว์ป่าอาจข้ามถนน","ฟาร์มเลี้ยงสัตว์ข้างหน้า","เขตอุทยานแห่งชาติ ห้ามเข้า"], correct:1, why:"ป้ายเตือนรูปสามเหลี่ยมพื้นเหลืองใช้เตือนอันตรายข้างหน้า รูปกวางหมายถึงเส้นทางนั้นอาจมีสัตว์ป่าข้ามถนนได้ พบบ่อยในเส้นทางผ่านป่าหรืออุทยาน ควรลดความเร็วโดยเฉพาะช่วงเช้ามืดและพลบค่ำ"},
+{cat:"other", catName:"สัญญาณไฟและมือ", q:"การใช้ไฟฉุกเฉิน (Hazard Light) ที่ถูกต้องคือกรณีใด", choices:["เปิดใช้ทุกครั้งที่ฝนตกหนัก","เปิดใช้เมื่อรถเสียจอดกีดขวาง หรือขับช้าผิดปกติในสภาพอากาศเลวร้าย","ใช้แทนไฟเลี้ยวเมื่อจะเลี้ยวซ้ายหรือขวา","เปิดค้างไว้ตลอดเวลาที่ขับตอนกลางคืน"], correct:1, why:"ไฟฉุกเฉินมีไว้เตือนรถคันอื่นในสถานการณ์ผิดปกติ เช่น รถเสียจอดกีดขวางการจราจร หรือกำลังขับช้ากว่าปกติมากในสภาพอากาศเลวร้าย ไม่ควรใช้แทนไฟเลี้ยวหรือเปิดพร่ำเพรื่อขณะฝนตกทั่วไป เพราะจะทำให้รถคันอื่นสับสนไม่รู้ว่าจะเลี้ยวทางใด"},
+{cat:"other", catName:"เครื่องหมายบนพื้นทาง", q:"เส้นทึบสีเหลืองคู่ขนาน 2 เส้นบนถนน หมายถึงอะไร", choices:["แบ่งช่องจราจรทิศทางเดียวกัน แซงได้", "ห้ามแซงและห้ามคร่อมเส้นโดยเด็ดขาด เพราะแบ่งทิศทางที่สวนกัน","เขตจอดรถชั่วคราว","ทางข้ามคนเดิน"], correct:1, why:"เส้นทึบเหลืองคู่ใช้แบ่งการจราจรที่วิ่งสวนทางกัน ห้ามแซงและห้ามขับล้ำข้ามเส้นไปฝั่งตรงข้ามโดยเด็ดขาด เพราะเสี่ยงชนประสานงากับรถที่สวนมา"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"เมื่อขับรถลงทางลาดชัน (ทางลงเขา) เป็นระยะทางยาว ควรใช้เทคนิคใดเพื่อไม่ให้เบรกไหม้", choices:["เหยียบเบรกค้างไว้ตลอดทาง","ใช้เกียร์ต่ำช่วยหน่วงความเร็ว (Engine Brake) แทนการเหยียบเบรกค้าง","ปลดเกียร์ว่างไหลลงไปเฉยๆ เพื่อประหยัดน้ำมัน","เร่งความเร็วให้ผ่านทางลาดชันไปเร็วที่สุด"], correct:1, why:"การเหยียบเบรกค้างตลอดทางลาดชันยาวจะทำให้ผ้าเบรกร้อนจัดจนประสิทธิภาพลดลงหรือเบรกไหม้ ควรใช้เกียร์ต่ำเพื่ออาศัยแรงหน่วงของเครื่องยนต์ (Engine Brake) ช่วยควบคุมความเร็วแทน ส่วนการปลดเกียร์ว่างไหลลงเขาเป็นอันตรายมาก เพราะควบคุมความเร็วไม่ได้และเสียการทรงตัว"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"เมื่อขับรถขึ้นทางลาดชันที่มีรถจอดอยู่ข้างหน้าและต้องหยุดรอ ควรทำอย่างไรก่อนออกรถต่อ", choices:["ปล่อยคลัตช์กะทันหันแล้วเหยียบคันเร่งแรงๆ","ใช้เบรกมือหรือเบรกเท้าช่วยพยุงรถไม่ให้ไหลถอยหลังขณะออกตัว","ปล่อยให้รถไหลถอยหลังเล็กน้อยก่อนออกตัวไม่เป็นไร","ดับเครื่องรอจนกว่ารถข้างหน้าจะไป"], correct:1, why:"บนทางลาดชันเมื่อต้องออกตัว รถมีแนวโน้มไหลถอยหลังจากแรงโน้มถ่วง ควรใช้เบรกมือหรือเบรกเท้าพยุงไว้ก่อน แล้วค่อยๆ ผ่อนพร้อมเพิ่มคันเร่งอย่างนุ่มนวล เพื่อป้องกันไม่ให้รถไหลถอยไปชนคันหลัง"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"ขณะขับรถช่วงฝนตกหนัก ระยะเบรกของรถจะเปลี่ยนแปลงอย่างไร", choices:["สั้นลงเพราะถนนลื่นทำให้หยุดง่ายขึ้น","ยาวขึ้นกว่าปกติ เพราะยางเกาะถนนได้น้อยลง จึงต้องเว้นระยะห่างและลดความเร็วมากขึ้น","ไม่เปลี่ยนแปลงเลยไม่ว่าฝนจะตกแค่ไหน","สั้นลงถ้าขับเร็วกว่าปกติ"], correct:1, why:"ผิวถนนเปียกทำให้ยางเกาะถนนได้น้อยลง ระยะเบรกจะยาวขึ้นกว่าถนนแห้งอย่างชัดเจน ผู้ขับขี่จึงต้องลดความเร็วลงและเว้นระยะห่างจากรถคันหน้าให้มากขึ้นกว่าปกติในช่วงฝนตก"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"อาการ \"ยางลอยน้ำ\" (Hydroplaning) ขณะขับฝ่าฝนเกิดจากอะไร และควรแก้ไขอย่างไร", choices:["เกิดจากขับช้าเกินไป แก้โดยเร่งความเร็วขึ้น","เกิดจากน้ำสะสมบนถนนมากจนยางลอยตัวไม่สัมผัสพื้น แก้โดยผ่อนคันเร่ง ไม่หักพวงมาลัยกะทันหันหรือเบรกแรง","เกิดจากยางแข็งเกินไป แก้โดยเติมลมยางเพิ่ม","เกิดขึ้นเฉพาะรถขับเคลื่อน 4 ล้อเท่านั้น"], correct:1, why:"อาการยางลอยน้ำเกิดเมื่อน้ำบนถนนสะสมมากเกินกว่าที่ร่องยางจะระบายทัน ทำให้ยางลอยตัวเหนือน้ำและสูญเสียการยึดเกาะถนน วิธีแก้คือค่อยๆ ผ่อนคันเร่ง จับพวงมาลัยตรง ห้ามหักพวงมาลัยหรือเบรกกะทันหันเพราะจะทำให้รถเสียการทรงตัวรุนแรงขึ้น"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"ผู้ขับขี่ที่ถูกศาลพิพากษาให้พักใช้ใบขับขี่ โดยทั่วไปมีระยะเวลาพักใช้สูงสุดเท่าใด", choices:["1 เดือน","3 เดือน","6 เดือน","1 ปี"], correct:2, why:"ระยะเวลาพักใช้ใบขับขี่ตามคำพิพากษาโดยทั่วไปสูงสุดไม่เกิน 6 เดือน ขึ้นอยู่กับความร้ายแรงของความผิด เช่น กรณีเมาแล้วขับครั้งแรกมักถูกพักใช้ไม่น้อยกว่า 6 เดือน"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"ทางหลวงในประเทศไทยตามกฎหมายแบ่งออกเป็นกี่ประเภท", choices:["2 ประเภท","3 ประเภท","4 ประเภท","5 ประเภท"], correct:3, why:"พระราชบัญญัติทางหลวงแบ่งทางหลวงออกเป็น 5 ประเภท ได้แก่ ทางหลวงพิเศษ ทางหลวงแผ่นดิน ทางหลวงชนบท ทางหลวงท้องถิ่น และทางหลวงสัมปทาน แต่ละประเภทมีหน่วยงานดูแลรับผิดชอบต่างกัน"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลม พื้นขาว ขอบแดง มีรูปรถยนต์สีดำอยู่ตรงกลาง หมายถึงอะไร", choices:["ห้ามรถยนต์ผ่านเส้นทางนี้","ห้ามรถบรรทุกผ่าน","ห้ามรถจักรยานยนต์ผ่าน","อนุญาตให้เฉพาะรถยนต์เข้าเท่านั้น"], correct:0, why:"ป้ายบังคับที่แสดงสัญลักษณ์รถชนิดใดอยู่ในวงกลมขอบแดง หมายถึงห้ามรถชนิดนั้นผ่านเข้าไปในเส้นทางดังกล่าว ผู้ขับขี่รถยนต์ต้องเปลี่ยนไปใช้เส้นทางอื่น"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"การเลือกใช้น้ำมันเชื้อเพลิงให้ถูกต้องกับรถควรพิจารณาจากอะไรเป็นหลัก", choices:["ราคาที่ถูกที่สุดในตลาด","ค่าออกเทน (เบนซิน) หรือค่าซีเทน (ดีเซล) ตามที่ผู้ผลิตรถยนต์กำหนดในคู่มือ","สีของน้ำมันเชื้อเพลิง","ยี่ห้อปั๊มน้ำมันที่ใกล้บ้านที่สุด"], correct:1, why:"รถยนต์แต่ละรุ่นถูกออกแบบมาให้เหมาะกับค่าออกเทน (สำหรับเครื่องเบนซิน) หรือค่าซีเทน (สำหรับเครื่องดีเซล) ตามที่ระบุในคู่มือรถ หากใช้น้ำมันผิดค่าที่กำหนดอาจทำให้เครื่องยนต์ทำงานผิดปกติหรือเสียหายในระยะยาว"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลม พื้นน้ำเงิน มีลูกศรโค้งวนบอกทิศทางบังคับให้เลี้ยว หมายถึงอะไร", choices:["แนะนำให้เลี้ยวตามทิศทางนั้นแต่ไม่บังคับ","บังคับให้ต้องเลี้ยวไปตามทิศทางลูกศรเท่านั้น ห้ามตรงไปหรือเลี้ยวทางอื่น","เตือนว่าข้างหน้ามีทางโค้งอันตราย","ใช้เฉพาะเวลากลางคืนเท่านั้น"], correct:1, why:"ป้ายบังคับพื้นน้ำเงินที่มีลูกศรบอกทิศทางเป็นคำสั่งบังคับ (Mandatory) ไม่ใช่คำแนะนำ ผู้ขับขี่ต้องเลี้ยวไปตามทิศทางที่ลูกศรกำหนดเท่านั้น ต่างจากป้ายเตือนรูปสามเหลี่ยมที่เป็นเพียงการเตือนล่วงหน้า"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อขับรถเข้าใกล้ทางข้ามทางรถไฟที่มีเครื่องกั้นกำลังลดลง ควรทำอย่างไร", choices:["เร่งความเร็วให้พ้นก่อนไม้กั้นจะปิดสนิท","หยุดรถรอให้ไม้กั้นเปิดและรถไฟผ่านไปก่อน","บีบแตรให้รถไฟหยุดรอ","ขับอ้อมไปทางอื่นโดยไม่ต้องหยุด"], correct:1, why:"เมื่อเครื่องกั้นทางรถไฟกำลังลดลงหรือปิดอยู่ ต้องหยุดรถรอจนกว่าไม้กั้นจะเปิดและปลอดภัย ห้ามพยายามฝ่าลอดหรือเร่งแซงเด็ดขาด เพราะรถไฟหยุดกะทันหันไม่ได้และเป็นอุบัติเหตุร้ายแรงที่เกิดขึ้นบ่อย"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"การจอดรถในลักษณะใดที่ถือว่าผิดกฎหมายจราจรอย่างชัดเจน", choices:["จอดชิดขอบทางด้านซ้ายตามทิศทางจราจร","จอดซ้อนคัน (จอดขวางรถที่จอดอยู่ก่อน)","จอดในช่องจอดที่ตีเส้นไว้ให้","จอดในลานจอดของห้างสรรพสินค้า"], correct:1, why:"การจอดรถซ้อนคันถือเป็นการกีดขวางการจราจรและทำให้รถที่จอดอยู่ก่อนออกไม่ได้ ถือเป็นความผิดตามกฎหมายจราจรอย่างชัดเจน ต่างจากการจอดชิดขอบทางที่อนุญาตให้ทำได้ตามปกติ"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"ความหมายของเส้นแบ่งช่องจราจรสีขาวประ (เส้นประ) คืออะไร", choices:["ห้ามเปลี่ยนช่องทางเด็ดขาด","สามารถเปลี่ยนช่องทางหรือแซงได้เมื่อปลอดภัย","เป็นเส้นแบ่งทิศทางที่สวนกัน ห้ามข้าม","ใช้เฉพาะทางโค้งเท่านั้น"], correct:1, why:"เส้นประสีขาวที่แบ่งช่องจราจรในทิศทางเดียวกัน อนุญาตให้เปลี่ยนช่องทางหรือแซงได้เมื่อมั่นใจว่าปลอดภัย ต่างจากเส้นทึบที่ห้ามข้ามหรือแซง"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อขับรถเข้าเขตหมอกควันหนาทำให้ทัศนวิสัยแย่ลงมาก ควรทำอย่างไร", choices:["เปิดไฟสูงเพื่อให้เห็นทางไกลขึ้น","ลดความเร็วลง เปิดไฟหน้าต่ำหรือไฟตัดหมอก และเพิ่มระยะห่างจากรถคันหน้า","ปิดไฟทั้งหมดเพื่อประหยัดแบตเตอรี่","ขับตามไฟท้ายรถคันหน้าให้ชิดที่สุด"], correct:1, why:"ในสภาพหมอกควันหนา ควรลดความเร็ว เปิดไฟหน้าต่ำหรือไฟตัดหมอกแทนไฟสูง เพราะไฟสูงจะสะท้อนหมอกกลับเข้าตาทำให้มองเห็นแย่ลง และต้องเพิ่มระยะห่างจากรถคันหน้าเพื่อมีเวลาตอบสนองมากขึ้น"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"รถที่กำลังเลี้ยวขวาที่ทางแยกซึ่งมีสัญญาณไฟเขียวปกติ ต้องปฏิบัติอย่างไรต่อรถที่ขับตรงมาสวนทาง", choices:["เลี้ยวขวาตัดหน้าได้ทันทีเพราะไฟเขียว","ต้องให้รถที่ขับตรงมาสวนทางไปก่อน แล้วจึงเลี้ยว","บีบแตรให้รถสวนหยุดแล้วเลี้ยวขวาก่อน","เลี้ยวขวาได้เลยถ้าคิดว่าเร็วกว่า"], correct:1, why:"แม้จะเป็นสัญญาณไฟเขียวปกติ รถที่จะเลี้ยวขวาต้องให้รถที่ขับตรงมาในทิศทางตรงข้ามผ่านไปก่อนเสมอ เนื่องจากรถตรงมีสิทธิ์ไปก่อนรถที่กำลังเลี้ยวตัดหน้า"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"รถยนต์ป้ายแดง (ป้ายทดลองใช้) มีข้อจำกัดในการใช้งานอย่างไร", choices:["ใช้ได้เหมือนรถจดทะเบียนปกติทุกประการ","ใช้ได้เฉพาะช่วงเวลากลางวัน และห้ามใช้บรรทุกคนหรือของเพื่อการค้า","ใช้ได้เฉพาะวันหยุดราชการเท่านั้น","ห้ามขับออกนอกจังหวัดที่จดทะเบียน"], correct:1, why:"ป้ายแดงมีไว้สำหรับทดลองขับหรือเคลื่อนย้ายรถที่ยังไม่ได้จดทะเบียนถาวร กฎหมายกำหนดให้ใช้ได้เฉพาะช่วงเวลาที่กำหนด (โดยทั่วไปคือกลางวัน) และห้ามนำไปใช้บรรทุกคนหรือสินค้าเพื่อการค้า"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"ผู้ที่ขับรถโดยไม่มีใบขับขี่เลย มีความผิดตามกฎหมายอย่างไร", choices:["ไม่มีความผิดถ้าขับในซอยบ้านตัวเอง","มีความผิดตามกฎหมายจราจรทางบก มีโทษปรับหรือจำคุก","ผิดเฉพาะกรณีเกิดอุบัติเหตุเท่านั้น","ตักเตือนครั้งแรกไม่มีโทษ"], correct:1, why:"การขับรถโดยไม่มีใบขับขี่ถือเป็นความผิดตามกฎหมายจราจรทางบกโดยตรง มีโทษปรับหรือจำคุกตามที่กฎหมายกำหนด ไม่ว่าจะขับในที่สาธารณะลักษณะใดก็ตาม"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"เมื่อรถยนต์เปลี่ยนสีตัวถังใหม่ทั้งคัน เจ้าของรถต้องดำเนินการอย่างไร", choices:["ไม่ต้องแจ้งใคร เพราะเป็นเรื่องความสวยงามส่วนตัว","ต้องแจ้งเปลี่ยนสีต่อสำนักงานขนส่งเพื่อปรับปรุงทะเบียนให้ตรงกับสภาพรถจริง","ต้องเปลี่ยนป้ายทะเบียนใหม่ทุกครั้ง","ต้องซื้อประกันภัยใหม่ทันที"], correct:1, why:"การเปลี่ยนสีรถทั้งคันถือเป็นการเปลี่ยนแปลงสาระสำคัญที่ต้องแจ้งต่อสำนักงานขนส่งเพื่อปรับปรุงข้อมูลในทะเบียนรถให้ตรงกับสภาพจริง เพื่อป้องกันปัญหาการตรวจสอบและกฎหมายในอนาคต"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"อายุใบขับขี่แบบ 5 ปี เมื่อครบกำหนดต้องทำอย่างไรก่อนหมดอายุ", choices:["ปล่อยให้หมดอายุแล้วค่อยไปขอใหม่เมื่อสะดวก","ยื่นคำขอต่ออายุล่วงหน้าได้ไม่เกิน 6 เดือนก่อนวันหมดอายุ พร้อมผ่านการอบรม/ทดสอบตามที่กำหนด","ต้องสอบข้อเขียนและสอบขับใหม่ทั้งหมดทุกครั้ง","ใบขับขี่แบบ 5 ปีไม่มีวันหมดอายุ"], correct:1, why:"ผู้ถือใบขับขี่แบบ 5 ปีสามารถยื่นคำขอต่ออายุล่วงหน้าได้ไม่เกิน 6 เดือนก่อนวันหมดอายุ โดยต้องผ่านการอบรมหรือทดสอบตามเงื่อนไขที่กรมการขนส่งทางบกกำหนดในขณะนั้น"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"รถที่ไม่ได้ต่อภาษีประจำปีตามกำหนด จะเกิดผลอย่างไร", choices:["ไม่มีผลใดๆ ต่อการใช้งาน","ค้างชำระเกิน 3 ปีจะถูกระงับทะเบียนรถ ต้องดำเนินการจดทะเบียนใหม่","ถูกยึดรถทันทีเมื่อเลยกำหนด 1 วัน","ต้องเสียภาษีเพิ่มเท่าตัวทันที"], correct:1, why:"หากขาดต่อภาษีประจำปีติดต่อกันเกิน 3 ปี ทะเบียนรถจะถูกระงับ เจ้าของต้องดำเนินการจดทะเบียนใหม่ซึ่งยุ่งยากกว่าการต่อภาษีตามปกติมาก จึงควรต่อภาษีให้ตรงเวลาทุกปี"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีรูปเกาะกลางถนนสีขาว บังคับให้ชิดซ้ายหรือชิดขวา หมายถึงอะไร", choices:["ห้ามเข้าใกล้เกาะกลางถนน","บังคับทิศทางให้ผู้ขับขี่ชิดไปด้านที่ลูกศรหรือสัญลักษณ์ระบุเมื่อเจอสิ่งกีดขวางหรือเกาะกลาง","เตือนว่ามีเกาะกลางถนนข้างหน้าเฉยๆ ไม่บังคับ","ใช้เฉพาะถนนในเขตกรุงเทพเท่านั้น"], correct:1, why:"ป้ายบังคับที่มีสัญลักษณ์เกาะกลางถนนหรือสิ่งกีดขวาง จะบังคับทิศทางที่ผู้ขับขี่ต้องชิดไปตามที่ป้ายระบุ (ซ้ายหรือขวา) เพื่อความปลอดภัยในการหลบสิ่งกีดขวางนั้น"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีรูปจักรยานสีขาว หมายถึงอะไร", choices:["ห้ามจักรยานเข้า","บังคับให้ใช้เส้นทางนี้เฉพาะจักรยานเท่านั้น","เขตจอดจักรยาน","เตือนระวังจักรยานตัดหน้า"], correct:1, why:"ป้ายบังคับพื้นน้ำเงินรูปจักรยาน หมายถึงทางเฉพาะสำหรับจักรยานเท่านั้น ยานพาหนะชนิดอื่นห้ามเข้าใช้เส้นทางนี้ ต่างจากป้ายห้ามจักรยานซึ่งเป็นวงกลมพื้นแดงมีกากบาททับรูปจักรยาน"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"เมื่อเจอป้ายบังคับให้ชะลอความเร็วก่อนถึงทางแยกสำคัญ (พื้นน้ำเงิน มีคำว่า \"ชะลอ\") ควรปฏิบัติอย่างไร", choices:["เร่งความเร็วผ่านให้เร็วที่สุด","ลดความเร็วลงและเตรียมพร้อมสำหรับสถานการณ์ข้างหน้า","หยุดรถสนิททันที","เปลี่ยนช่องทางไปทางซ้ายสุด"], correct:1, why:"ป้ายที่สั่งให้ชะลอความเร็วเป็นคำสั่งบังคับให้ผู้ขับขี่ลดความเร็วลงและเพิ่มความระมัดระวัง เพื่อเตรียมพร้อมรับมือกับสถานการณ์ข้างหน้า เช่น ทางแยกที่มีการจราจรหนาแน่นหรือทัศนวิสัยไม่ดี"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"เมื่อได้ยินเสียง \"เครื่องยนต์น็อก\" (Knock) ขณะขับรถ ควรสันนิษฐานถึงสาเหตุใด", choices:["ยางรถแตก","อาจเกิดจากใช้น้ำมันเชื้อเพลิงที่มีค่าออกเทนต่ำเกินไปสำหรับเครื่องยนต์รุ่นนั้น","แบตเตอรี่หมด","ไฟเลี้ยวเสีย"], correct:1, why:"อาการเครื่องยนต์น็อกมักเกิดจากการจุดระเบิดที่ผิดปกติในกระบอกสูบ สาเหตุที่พบบ่อยคือการใช้น้ำมันเชื้อเพลิงที่มีค่าออกเทนต่ำกว่าที่เครื่องยนต์ต้องการ ทำให้เกิดการเผาไหม้ที่ไม่สมบูรณ์"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"ระบบเบรก ABS (Anti-lock Braking System) มีประโยชน์อย่างไร", choices:["ทำให้รถเบรกแล้วหยุดเร็วกว่าปกติเสมอ","ป้องกันล้อล็อกขณะเบรกกะทันหัน ทำให้ยังบังคับทิศทางพวงมาลัยได้ระหว่างเบรก","ช่วยประหยัดน้ำมันเชื้อเพลิง","เพิ่มกำลังเครื่องยนต์ขณะเบรก"], correct:1, why:"ระบบ ABS ป้องกันไม่ให้ล้อล็อกตายขณะเบรกกะทันหันหรือเบรกบนถนนลื่น ทำให้ผู้ขับขี่ยังสามารถบังคับทิศทางพวงมาลัยเพื่อหลบสิ่งกีดขวางได้ระหว่างการเบรก ต่างจากรถที่ไม่มี ABS ซึ่งล้ออาจล็อกจนรถไถลตรงไม่สามารถบังคับทิศทางได้"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"หากมาตรวัดอุณหภูมิเครื่องยนต์ขึ้นสูงผิดปกติ (โซนแดง) ขณะขับรถ ควรทำอย่างไรเป็นอันดับแรก", choices:["เร่งเครื่องให้ลมเข้าหม้อน้ำมากขึ้น","เปิดฮีตเตอร์และหาที่ปลอดภัยจอดดับเครื่องให้เย็นตัวลง","เติมน้ำเย็นลงหม้อน้ำทันทีขณะเครื่องยังร้อนจัด","ปิดแอร์แล้วขับต่อไปตามปกติ"], correct:1, why:"เมื่ออุณหภูมิเครื่องยนต์สูงผิดปกติ ควรเปิดฮีตเตอร์เพื่อระบายความร้อนออกจากเครื่องยนต์บางส่วน แล้วหาที่ปลอดภัยจอดดับเครื่องให้เย็นตัวลง ห้ามเติมน้ำเย็นลงไปทันทีขณะเครื่องยังร้อนจัดเพราะจะทำให้เสื้อสูบร้าวจากการเปลี่ยนอุณหภูมิฉับพลัน"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"การตรวจสภาพยางที่ถูกต้องควรดูอะไรบ้างนอกจากลมยาง", choices:["ดูเฉพาะยี่ห้อยางเท่านั้น","ดูความลึกของดอกยาง รอยแตกลายงาข้างแก้มยาง และวันผลิตของยาง","ดูเฉพาะสีของยางว่าดำสนิทหรือไม่","ไม่ต้องดูอะไรเพิ่มถ้าลมยางยังปกติ"], correct:1, why:"นอกจากลมยางแล้ว ควรตรวจความลึกของดอกยางว่ายังไม่ต่ำกว่า 1.6 มม. ตรวจรอยแตกลายงาที่แก้มยางซึ่งบ่งบอกถึงยางเสื่อมสภาพ และตรวจวันผลิตของยาง เพราะยางที่เก็บไว้นานเกิน 5-6 ปีแม้ดอกยางยังเยอะก็อาจเสื่อมสภาพจากภายในได้"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"เมื่อรถยนต์มีอาการพวงมาลัยสั่นผิดปกติขณะขับความเร็วสูง มักเกิดจากสาเหตุใดเป็นอันดับแรก", choices:["น้ำมันเครื่องพร่อง","ยางหรือล้อไม่สมดุล (Wheel Balance) หรือศูนย์ล้อเสีย","แบตเตอรี่อ่อน","ไฟหน้าเสีย"], correct:1, why:"อาการพวงมาลัยสั่นขณะขับความเร็วสูงมักมีสาเหตุหลักจากล้อไม่สมดุล (ต้องถ่วงล้อใหม่) หรือศูนย์ล้อเสียจากการชนขอบทางหรือหลุมบ่อ ควรนำรถเข้าตรวจเช็คถ่วงล้อและตั้งศูนย์โดยเร็ว เพราะส่งผลต่อการควบคุมรถและทำให้ยางสึกไม่สม่ำเสมอ"},
+{cat:"other", catName:"มารยาทและจิตสำนึก", q:"เมื่อขับรถตามหลังรถจักรยานยนต์ในเวลากลางคืน ควรปฏิบัติอย่างไร", choices:["เปิดไฟสูงตลอดเวลาเพื่อให้เห็นทางชัด","หลีกเลี่ยงการเปิดไฟสูงจ่อรถจักรยานยนต์ เพราะแสงสะท้อนกระจกจะทำให้ผู้ขับขี่ด้านหน้าตาพร่า","บีบแตรไล่ให้จักรยานยนต์หลบทาง","ขับชิดท้ายให้ใกล้ที่สุดเพื่อประหยัดเวลา"], correct:1, why:"การเปิดไฟสูงจ่อท้ายรถคันหน้าไม่ว่าจะเป็นรถยนต์หรือจักรยานยนต์ จะทำให้แสงสะท้อนจากกระจกมองหลังพุ่งเข้าตาผู้ขับขี่ด้านหน้า ทำให้เกิดอาการตาพร่าและเสี่ยงอันตราย ควรใช้ไฟต่ำเมื่อขับตามหลังรถคันอื่นในระยะใกล้"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"เทคนิค \"มองไกล\" ในการขับรถอย่างปลอดภัยหมายถึงอะไร", choices:["มองแค่ท้ายรถคันหน้าตลอดเวลา","กวาดสายตามองไปข้างหน้าไกลๆ เพื่อประเมินสถานการณ์และเตรียมตัวรับมือล่วงหน้า","มองกระจกมองหลังตลอดเวลาโดยไม่มองข้างหน้า","ไม่จำเป็นต้องมองไกล เพราะระบบเบรกสมัยใหม่ตอบสนองเร็วอยู่แล้ว"], correct:1, why:"เทคนิคมองไกลคือการกวาดสายตามองสภาพการจราจรข้างหน้าในระยะไกลอย่างต่อเนื่อง เพื่อประเมินสถานการณ์ล่วงหน้าและมีเวลาตัดสินใจ ลดความเสี่ยงจากการเบรกกะทันหันหรือหักหลบแบบไม่ทันตั้งตัว"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"ก่อนเปลี่ยนช่องทางเดินรถ ผู้ขับขี่ควรปฏิบัติตามลำดับใด", choices:["เปิดไฟเลี้ยวพร้อมหักพวงมาลัยทันที","มองกระจกมองหลัง มองจุดบอด เปิดไฟเลี้ยว แล้วจึงเปลี่ยนช่องทางอย่างนุ่มนวลเมื่อปลอดภัย","บีบแตรเตือนแล้วเปลี่ยนช่องทางได้เลย","เปลี่ยนช่องทางได้ทันทีถ้ามองกระจกมองหลังแล้วว่าง"], correct:1, why:"ลำดับที่ปลอดภัยคือ มองกระจกมองหลังเพื่อดูภาพรวม มองจุดบอด (Blind Spot) ที่กระจกมองไม่เห็น เปิดไฟเลี้ยวเพื่อแจ้งเตือนรถคันอื่นล่วงหน้า แล้วจึงค่อยๆ เปลี่ยนช่องทางอย่างนุ่มนวลเมื่อมั่นใจว่าปลอดภัยจริง"},
+{cat:"other", catName:"ป้ายเตือน", q:"ป้ายรูปสามเหลี่ยม พื้นเหลือง มีรูปเครื่องหมายอัศเจรีย์ (!) สีดำ หมายถึงอะไร", choices:["เตือนอันตรายทั่วไปที่ไม่ได้ระบุเฉพาะเจาะจง ให้เพิ่มความระมัดระวัง","ห้ามเข้าเขตนี้โดยเด็ดขาด","เป็นป้ายแนะนำสถานที่ท่องเที่ยว","บังคับให้จอดรถตรวจสภาพ"], correct:0, why:"ป้ายเตือนรูปเครื่องหมายอัศเจรีย์ใช้เตือนอันตรายทั่วไปที่ไม่ได้ระบุลักษณะเฉพาะเจาะจง เช่น ทางที่มีสภาพผิวจราจรไม่ปกติหรือมีความเสี่ยงหลายอย่างรวมกัน ผู้ขับขี่ควรเพิ่มความระมัดระวังเป็นพิเศษเมื่อเห็นป้ายนี้"},
+{cat:"other", catName:"ป้ายเตือน", q:"ป้ายรูปสามเหลี่ยมพื้นเหลือง มีรูปคนถือพลั่วกำลังขุด หมายถึงอะไร", choices:["เขตห้ามก่อสร้าง","ข้างหน้ามีเขตก่อสร้างหรือซ่อมถนน ให้ระมัดระวังและลดความเร็ว","เขตที่พักคนงาน ห้ามเข้า","จุดจอดพักรถบรรทุก"], correct:1, why:"ป้ายเตือนรูปคนกำลังขุดหรือก่อสร้าง หมายถึงข้างหน้ามีพื้นที่ก่อสร้างหรือซ่อมแซมถนน ผู้ขับขี่ควรลดความเร็วและเพิ่มความระมัดระวัง เพราะอาจมีสิ่งกีดขวาง คนงาน หรือพื้นผิวถนนที่ไม่เรียบ"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อรถเสียหรือประสบอุบัติเหตุกลางถนนในเวลากลางคืน ต้องแสดงสัญญาณเตือนอย่างไร", choices:["เปิดไฟผ่าหมากหรือวางกรวย/ป้ายเตือนห่างจากรถในระยะที่มองเห็นได้ชัดเจน","ไม่ต้องทำอะไรถ้ารถจอดชิดขอบทาง","ปิดไฟทั้งหมดเพื่อไม่ให้เป็นจุดสนใจ","จอดรถแล้วเดินไปโบกรถคันอื่นกลางถนน"], correct:0, why:"เมื่อรถเสียหรือมีอุบัติเหตุกีดขวางการจราจรโดยเฉพาะเวลากลางคืน ต้องเปิดไฟฉุกเฉิน (ไฟผ่าหมาก) และวางกรวยหรือป้ายเตือนในระยะที่รถคันอื่นมองเห็นได้ชัดเจนล่วงหน้า เพื่อป้องกันการชนท้ายจากรถที่ขับตามมา"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"การใช้ไฟเลี้ยวก่อนเปลี่ยนทิศทางหรือเปลี่ยนช่องทาง ควรเปิดล่วงหน้าเป็นระยะเวลาประมาณเท่าใด", choices:["เปิดพร้อมกับหักพวงมาลัยเลย ไม่ต้องรอ","เปิดล่วงหน้าอย่างน้อย 30 เมตรก่อนถึงจุดเลี้ยวหรือเปลี่ยนช่องทาง","เปิดหลังจากเลี้ยวเสร็จแล้วเพื่อแจ้งว่าเลี้ยวไปแล้ว","ไม่จำเป็นต้องเปิดไฟเลี้ยวถ้าถนนโล่ง"], correct:1, why:"กฎหมายกำหนดให้เปิดสัญญาณไฟเลี้ยวล่วงหน้าอย่างน้อยประมาณ 30 เมตรก่อนถึงจุดที่จะเลี้ยวหรือเปลี่ยนช่องทาง เพื่อให้รถคันอื่นมีเวลาเพียงพอในการรับรู้และปรับตัวตาม"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"เจ้าของรถที่นำรถไปให้เช่าเพื่อประกอบธุรกิจ ต้องดำเนินการอย่างไรกับทะเบียนรถ", choices:["ใช้ทะเบียนรถส่วนบุคคลได้ตามปกติไม่ต้องเปลี่ยน","ต้องเปลี่ยนประเภทการจดทะเบียนให้ตรงกับลักษณะการใช้งานเชิงพาณิชย์ตามที่กฎหมายกำหนด","ห้ามนำรถไปให้เช่าโดยเด็ดขาด","แค่แจ้งตำรวจในพื้นที่ก็เพียงพอ"], correct:1, why:"รถที่นำไปใช้ในเชิงพาณิชย์ เช่น ให้เช่า ต้องจดทะเบียนประเภทที่ตรงกับลักษณะการใช้งานตามที่กฎหมายกำหนด ไม่สามารถใช้ทะเบียนรถส่วนบุคคลทำธุรกิจได้โดยตรง มิเช่นนั้นถือว่าผิดกฎหมาย"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีตัวอักษร \"U-Turn\" หรือสัญลักษณ์ลูกศรกลับรถ หมายถึงอะไร", choices:["ห้ามกลับรถบริเวณนี้","อนุญาต/บังคับให้กลับรถได้เฉพาะจุดนี้","เตือนว่ามีจุดกลับรถอันตรายข้างหน้า","ใช้เฉพาะรถบรรทุกเท่านั้น"], correct:1, why:"ป้ายบังคับพื้นน้ำเงินที่มีสัญลักษณ์กลับรถ หมายถึงจุดนี้อนุญาตหรือกำหนดให้กลับรถได้ ต่างจากป้ายห้ามกลับรถซึ่งเป็นวงกลมพื้นแดงมีกากบาททับสัญลักษณ์กลับรถ"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"หากกลิ่นน้ำมันเบนซินหรือดีเซลลอยเข้ามาในห้องโดยสารขณะขับรถ ควรทำอย่างไร", choices:["เปิดหน้าต่างให้กลิ่นออกแล้วขับต่อตามปกติ","หาที่ปลอดภัยจอดรถและตรวจสอบหาจุดรั่วไหลทันที เพราะอาจเป็นอันตรายจากไฟไหม้","เร่งเครื่องให้กลิ่นหายไปเอง","ไม่ต้องสนใจถ้ากลิ่นไม่แรงมาก"], correct:1, why:"กลิ่นน้ำมันเชื้อเพลิงในห้องโดยสารเป็นสัญญาณอันตรายที่บ่งบอกว่าอาจมีการรั่วไหลของระบบเชื้อเพลิง ซึ่งเสี่ยงต่อการเกิดไฟไหม้ได้ ควรจอดรถในที่ปลอดภัยและตรวจสอบทันที ไม่ควรฝืนขับต่อไป"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"การขับรถขณะง่วงนอน วิธีแก้ปัญหาที่ถูกต้องและปลอดภัยที่สุดคือข้อใด", choices:["เปิดเพลงเสียงดังเพื่อให้ตื่นตัว","หาที่ปลอดภัยจอดพักผ่อนหรือนอนหลับสัก 15-20 นาทีก่อนขับต่อ","ดื่มเครื่องดื่มชูกำลังแล้วขับต่อทันที","เปิดกระจกรับลมแรงๆ แล้วขับต่อไปเรื่อยๆ"], correct:1, why:"วิธีที่ปลอดภัยที่สุดเมื่อรู้สึกง่วงขณะขับรถคือการหาที่ปลอดภัยจอดพักหรืองีบหลับสั้นๆ ประมาณ 15-20 นาที เพราะวิธีอื่นๆ เช่น เปิดเพลงหรือดื่มเครื่องดื่มชูกำลัง เป็นเพียงการบรรเทาชั่วคราวและไม่สามารถแก้อาการง่วงจริงได้ ยังคงเสี่ยงหลับในระหว่างขับ"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"เมื่อขับรถแล้วยางระเบิดกะทันหันขณะความเร็วสูง ควรทำอย่างไรเป็นอันดับแรก", choices:["เบรกกะทันหันทันทีสุดแรง","จับพวงมาลัยให้มั่นคง ค่อยๆ ผ่อนคันเร่ง ไม่เบรกกะทันหัน แล้วประคองรถเข้าข้างทางอย่างช้าๆ","หักพวงมาลัยหลบทันทีไปอีกช่องทาง","ปล่อยพวงมาลัยให้รถไปเอง"], correct:1, why:"เมื่อยางระเบิดขณะความเร็วสูง การเบรกกะทันหันจะทำให้รถเสียการทรงตัวรุนแรงและอาจหมุนหรือพลิกคว่ำได้ ควรจับพวงมาลัยให้มั่นคง ค่อยๆ ผ่อนคันเร่ง ปล่อยให้ความเร็วลดลงเอง แล้วค่อยๆ ประคองรถเข้าข้างทางอย่างระมัดระวัง"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"การติดตั้งไฟหรืออุปกรณ์ไฟส่องสว่างเพิ่มเติมที่ไม่ได้มาตรฐาน (เช่น ไฟซีนอนผิดกฎหมาย) มีความผิดหรือไม่", choices:["ไม่ผิด เพราะเป็นสิทธิ์ของเจ้าของรถ","ผิดกฎหมาย หากทำให้แสงจ้าเกินมาตรฐานจนรบกวนสายตาผู้ขับขี่คันอื่น","ผิดเฉพาะกรณีติดไฟสีแดงด้านหน้าเท่านั้น","ถูกกฎหมายถ้าติดตั้งโดยร้านที่มีใบอนุญาต"], correct:1, why:"การดัดแปลงหรือติดตั้งไฟส่องสว่างที่ไม่ได้มาตรฐาน โดยเฉพาะที่ให้แสงจ้าเกินกำหนดจนรบกวนสายตาผู้ขับขี่คันอื่น ถือเป็นความผิดตามกฎหมายรถยนต์ เพราะเพิ่มความเสี่ยงต่อการเกิดอุบัติเหตุจากการตาพร่า"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"หากผู้ขับขี่ถูกเจ้าพนักงานจราจรเรียกตรวจ ควรปฏิบัติอย่างไร", choices:["เร่งขับหนีถ้าคิดว่าตนเองไม่ผิด","หยุดรถให้ความร่วมมือ แสดงใบขับขี่และเอกสารที่เกี่ยวข้องตามที่ร้องขอ","เถียงและปฏิเสธไม่ให้ตรวจโดยเด็ดขาด","โทรแจ้งทนายก่อนจึงจะยอมหยุดรถ"], correct:1, why:"เมื่อเจ้าพนักงานจราจรที่แต่งเครื่องแบบเรียกให้หยุดตรวจ ผู้ขับขี่มีหน้าที่ต้องหยุดรถและให้ความร่วมมือ เช่น แสดงใบขับขี่และเอกสารที่เกี่ยวข้อง การขับหนีหรือปฏิเสธถือเป็นความผิดเพิ่มเติมนอกเหนือจากกรณีที่ถูกตรวจสอบ"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"รถบรรทุกที่บรรทุกสิ่งของยื่นล้ำออกนอกตัวรถ ต้องปฏิบัติตามกฎหมายอย่างไร", choices:["บรรทุกยื่นได้ตามสะดวกไม่มีข้อจำกัด","ต้องมีธงแดงหรือสัญญาณเตือนติดที่ปลายสุดของสิ่งของที่ยื่นออกมา ตามระยะที่กฎหมายกำหนด","ห้ามบรรทุกสิ่งของยื่นออกนอกตัวรถโดยเด็ดขาดทุกกรณี","ยื่นได้เฉพาะเวลากลางคืนเท่านั้น"], correct:1, why:"กฎหมายกำหนดให้รถที่บรรทุกสิ่งของยื่นล้ำออกจากตัวรถเกินระยะที่กำหนด ต้องติดธงสีแดงหรือสัญญาณเตือนที่ปลายสุดของสิ่งของ โดยเฉพาะเวลากลางคืนต้องมีไฟหรือวัสดุสะท้อนแสง เพื่อเตือนรถคันอื่นให้เห็นชัดเจนและป้องกันอุบัติเหตุ"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีตัวเลขและตัวอักษร \"Min\" กำกับ หมายถึงอะไร", choices:["ความเร็วสูงสุดที่ห้ามเกิน","ความเร็วต่ำสุดที่ผู้ขับขี่ต้องทำความเร็วให้ได้ไม่น้อยกว่าตัวเลขที่กำหนด","ระยะทางขั้นต่ำที่ต้องเว้นจากรถคันหน้า","จำนวนที่นั่งขั้นต่ำในรถ"], correct:1, why:"ป้ายบังคับความเร็วต่ำสุด (Minimum Speed) กำหนดให้ผู้ขับขี่ต้องทำความเร็วไม่น้อยกว่าตัวเลขที่ระบุ มักพบในเส้นทางด่วนพิเศษเพื่อป้องกันรถที่ขับช้าเกินไปจนกีดขวางการจราจร"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"ระบบส่งกำลัง (เกียร์อัตโนมัติ) ควรได้รับการตรวจเช็คน้ำมันเกียร์เมื่อใด", choices:["ไม่ต้องตรวจเช็คเลยตลอดอายุการใช้งานรถ","ตรวจเช็คตามระยะทางหรือระยะเวลาที่ผู้ผลิตกำหนดในคู่มือ เพื่อยืดอายุการใช้งานเกียร์","ตรวจเช็คเฉพาะเมื่อเกียร์มีปัญหาแล้วเท่านั้น","เปลี่ยนน้ำมันเกียร์พร้อมน้ำมันเครื่องทุกครั้งเสมอ"], correct:1, why:"น้ำมันเกียร์อัตโนมัติควรได้รับการตรวจเช็คและเปลี่ยนตามระยะทางหรือระยะเวลาที่ผู้ผลิตกำหนดในคู่มือประจำรถ การละเลยอาจทำให้เกียร์สึกหรอเร็วขึ้นและเสียหายก่อนเวลาอันควร"},
+{cat:"other", catName:"มารยาทและจิตสำนึก", q:"เมื่อขับรถอยู่บนทางด่วนแล้วพบรถฉุกเฉินหรือรถกู้ภัยกำลังทำงานอยู่ข้างทาง ควรปฏิบัติอย่างไร", choices:["ขับความเร็วเท่าเดิมตามปกติ","ชะลอความเร็วและเปลี่ยนช่องทางให้ห่างจากจุดที่เจ้าหน้าที่กำลังทำงานอยู่ (Move Over)","เร่งความเร็วให้พ้นจุดนั้นเร็วที่สุด","จอดรถดูเหตุการณ์ข้างทาง"], correct:1, why:"เมื่อพบเจ้าหน้าที่กู้ภัยหรือรถฉุกเฉินกำลังทำงานอยู่ข้างทาง ควรชะลอความเร็วและเปลี่ยนช่องทางให้ห่างจากจุดนั้นเพื่อความปลอดภัยของเจ้าหน้าที่ (หลักการ Move Over) การขับเร็วผ่านใกล้ๆ เสี่ยงเป็นอันตรายต่อผู้ปฏิบัติงาน"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"การจับพวงมาลัยที่ถูกต้องตามหลักความปลอดภัยควรอยู่ในตำแหน่งใด", choices:["ตำแหน่ง 12 นาฬิกาเพียงมือเดียว","ตำแหน่งประมาณ 9 และ 3 นาฬิกา (สองมือ) เพื่อควบคุมทิศทางได้ดีที่สุด","ตำแหน่ง 6 นาฬิกาด้านล่างพวงมาลัย","วางมือไว้ที่ตักแล้วบังคับด้วยเข่า"], correct:1, why:"ตำแหน่งจับพวงมาลัยที่แนะนำตามหลักความปลอดภัยสากลคือประมาณ 9 และ 3 นาฬิกา เพราะให้การควบคุมทิศทางที่แม่นยำที่สุดและลดความเสี่ยงบาดเจ็บที่แขนหากถุงลมนิรภัยทำงาน ต่างจากตำแหน่ง 12 นาฬิกาแบบเก่าที่ไม่แนะนำแล้วในปัจจุบัน"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"รถจักรยานยนต์ที่ขับขี่บนถนนที่มีหลายช่องจราจร โดยทั่วไปควรใช้ช่องทางใด", choices:["ช่องทางขวาสุดเสมอ","ช่องทางซ้ายสุดหรือช่องทางที่กำหนดไว้เฉพาะ ไม่ใช่ช่องขวาสุดซึ่งเป็นช่องแซง","ช่องทางกลางเท่านั้น","ช่องทางใดก็ได้ตามใจชอบ"], correct:1, why:"รถจักรยานยนต์ควรขับในช่องทางซ้ายสุดหรือช่องทางที่จัดไว้ให้เฉพาะ เนื่องจากช่องทางขวาสุดมักสงวนไว้สำหรับการแซงของรถที่ใช้ความเร็วสูงกว่า การขับรถจักรยานยนต์ในช่องขวาสุดเป็นอันตรายและผิดหลักปฏิบัติ"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"ผู้ขับขี่ที่มีคะแนนความประพฤติในการขับรถ (คะแนนใบขับขี่) ถูกตัดจนหมด จะเกิดผลอย่างไร", choices:["ไม่มีผลใดๆ เพราะเป็นเพียงระบบสมมติ","อาจถูกพักใช้ใบขับขี่ชั่วคราวตามระเบียบที่กำหนด","ต้องเสียค่าปรับเพิ่มเท่านั้น","ใบขับขี่จะถูกยกเลิกถาวรทันที"], correct:1, why:"ระบบคะแนนความประพฤติในการขับรถ เมื่อผู้ขับขี่ทำผิดกฎจราจรซ้ำจนคะแนนถูกตัดหมด จะถูกพักใช้ใบขับขี่ชั่วคราวตามระยะเวลาที่ระเบียบกำหนด เพื่อเป็นการตักเตือนและลดพฤติกรรมเสี่ยงบนท้องถนน"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อขับรถถึงทางแยกที่มีตำรวจจราจรยืนโบกรถ ขัดกับสัญญาณไฟจราจรที่ติดตั้งอยู่ ควรปฏิบัติตามสิ่งใด", choices:["ปฏิบัติตามสัญญาณไฟเสมอเพราะเป็นกฎหมาย","ปฏิบัติตามสัญญาณมือของตำรวจจราจร เพราะมีอำนาจเหนือสัญญาณไฟ","เลือกปฏิบัติตามอย่างใดอย่างหนึ่งที่สะดวก","หยุดรถสนิทรอจนกว่าจะแน่ใจ"], correct:1, why:"เมื่อมีเจ้าพนักงานจราจรยืนอำนวยการจราจรด้วยสัญญาณมือ ผู้ขับขี่ต้องปฏิบัติตามสัญญาณมือของเจ้าพนักงานเป็นหลัก แม้จะขัดกับสัญญาณไฟที่ติดตั้งอยู่ก็ตาม เพราะเจ้าพนักงานสามารถบริหารจัดการสถานการณ์เฉพาะหน้าได้ดีกว่า"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"การขับรถโดยประมาทเป็นเหตุให้ผู้อื่นถึงแก่ความตาย มีความผิดตามกฎหมายลักษณะใด", choices:["เป็นความผิดทางแพ่งเท่านั้น ไม่มีผลทางอาญา","เป็นความผิดทางอาญาที่มีโทษจำคุก นอกเหนือจากความรับผิดทางแพ่งที่ต้องชดใช้ค่าเสียหาย","ถูกเพียงตักเตือนและพักใบขับขี่เท่านั้น","ไม่มีความผิดถ้าคู่กรณีให้อภัย"], correct:1, why:"การขับรถโดยประมาทเป็นเหตุให้ผู้อื่นถึงแก่ความตาย เป็นความผิดทางอาญาตามประมวลกฎหมายอาญาซึ่งมีโทษจำคุก ควบคู่ไปกับความรับผิดทางแพ่งที่ต้องชดใช้ค่าสินไหมทดแทนแก่ผู้เสียหายหรือทายาท"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"รถที่จอดอยู่บนไหล่ทางในเวลากลางคืนโดยไม่มีแสงไฟใดๆ เลย ถือว่าเป็นอย่างไร", choices:["ไม่ผิดถ้าจอดชิดขอบทางแล้ว","ผิดกฎหมาย เพราะต้องเปิดไฟหรือใช้วัสดุสะท้อนแสงให้รถคันอื่นมองเห็นได้ในระยะไกล","ผิดเฉพาะบนทางหลวงแผ่นดินเท่านั้น","ไม่มีข้อกำหนดเรื่องไฟสำหรับรถที่จอดสนิท"], correct:1, why:"รถที่จอดบนไหล่ทางหรือข้างถนนในเวลากลางคืน กฎหมายกำหนดให้ต้องเปิดไฟหรี่หรือใช้วัสดุสะท้อนแสงเพื่อให้รถที่ขับมาสามารถมองเห็นได้แต่ไกล ป้องกันการชนท้ายในความมืด"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อขับรถอยู่บนสะพานลอยข้ามแยกที่มีป้าย \"ห้ามแซง\" ติดอยู่ ควรปฏิบัติอย่างไร", choices:["แซงได้ถ้ามั่นใจว่าปลอดภัย","ห้ามแซงเด็ดขาดตลอดช่วงที่มีป้ายกำกับ ไม่ว่าการจราจรจะเบาบางแค่ไหน","แซงได้เฉพาะเวลากลางวัน","แซงได้ถ้าขับรถจักรยานยนต์เท่านั้น"], correct:1, why:"เมื่อมีป้ายห้ามแซงติดตั้งอยู่ ต้องปฏิบัติตามอย่างเคร่งครัดตลอดช่วงที่ป้ายกำกับ เนื่องจากบริเวณนั้นมักมีทัศนวิสัยจำกัดหรือมีความเสี่ยงสูง แม้การจราจรจะดูเบาบางก็ไม่ควรฝ่าฝืน"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"เมื่อรถยนต์ถูกขโมยหรือสูญหาย เจ้าของต้องดำเนินการอย่างไรเกี่ยวกับทะเบียนรถ", choices:["ไม่ต้องแจ้งใคร รอให้ตำรวจติดตามเอง","แจ้งความต่อตำรวจและแจ้งต่อสำนักงานขนส่งเพื่อระงับทะเบียนรถชั่วคราว","ขายทะเบียนรถทิ้งทันที","รอ 1 ปีแล้วค่อยแจ้ง"], correct:1, why:"เมื่อรถถูกขโมยหรือสูญหาย เจ้าของต้องแจ้งความต่อเจ้าหน้าที่ตำรวจเพื่อเป็นหลักฐาน และแจ้งต่อสำนักงานขนส่งเพื่อระงับทะเบียนรถชั่วคราว ป้องกันไม่ให้ผู้อื่นนำไปใช้กระทำผิดกฎหมายในนามทะเบียนของตน"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีตัวอักษร \"P\" สีขาว หมายถึงอะไร", choices:["ห้ามจอดรถ","อนุญาตให้จอดรถได้ในบริเวณนั้น","จุดจอดรับส่งผู้โดยสารเท่านั้น","ทางเข้าลานจอดรถของเอกชน"], correct:1, why:"ป้ายวงกลมพื้นน้ำเงินตัวอักษร P หมายถึงอนุญาตให้จอดรถได้ในบริเวณนั้น ต่างจากป้ายห้ามจอดซึ่งเป็นวงกลมพื้นแดงมีตัว P ขีดทับหรือมีเส้นทแยงสีแดง"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีสัญลักษณ์แตรรถขีดทับด้วยเส้นสีแดง หมายถึงอะไร", choices:["ให้บีบแตรเตือนก่อนเข้าโค้ง","ห้ามใช้เสียงสัญญาณ (แตร) ในบริเวณนั้น เช่น เขตโรงพยาบาลหรือวัด","เตือนว่าข้างหน้ามีจุดที่ต้องบีบแตร","เขตซ่อมรถ ห้ามส่งเสียงดัง"], correct:1, why:"ป้ายที่มีสัญลักษณ์แตรขีดทับ หมายถึงห้ามใช้เสียงสัญญาณแตรในบริเวณนั้น มักพบในเขตที่ต้องการความสงบ เช่น หน้าโรงพยาบาล โรงเรียน หรือศาสนสถาน"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"หม้อกรองน้ำมันเครื่อง (Oil Filter) มีหน้าที่อะไร", choices:["เพิ่มแรงดันน้ำมันเครื่องให้สูงขึ้น","กรองสิ่งสกปรกและเศษโลหะออกจากน้ำมันเครื่องก่อนไหลกลับไปหล่อลื่นเครื่องยนต์","ทำความเย็นให้น้ำมันเครื่อง","เปลี่ยนสีน้ำมันเครื่องให้ใสขึ้น"], correct:1, why:"หม้อกรองน้ำมันเครื่องทำหน้าที่กรองสิ่งสกปรก เขม่า และเศษโลหะที่เกิดจากการสึกหรอออกจากน้ำมันเครื่อง ก่อนที่น้ำมันจะไหลเวียนกลับไปหล่อลื่นชิ้นส่วนเครื่องยนต์อีกครั้ง ควรเปลี่ยนพร้อมกับการเปลี่ยนน้ำมันเครื่องทุกครั้ง"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"สายพานราวลิ้น (Timing Belt) มีความสำคัญอย่างไรต่อเครื่องยนต์", choices:["ใช้ขับเคลื่อนพัดลมหล่อเย็นเท่านั้น","ควบคุมจังหวะการเปิด-ปิดวาล์วให้สัมพันธ์กับการเคลื่อนที่ของลูกสูบ หากขาดกะทันหันอาจทำให้เครื่องยนต์เสียหายรุนแรง","ใช้ส่งกำลังไปยังล้อรถโดยตรง","ไม่มีผลต่อการทำงานของเครื่องยนต์มากนัก"], correct:1, why:"สายพานราวลิ้นทำหน้าที่ควบคุมจังหวะการเปิดปิดวาล์วให้สัมพันธ์กับตำแหน่งลูกสูบอย่างแม่นยำ หากสายพานขาดกะทันหันในเครื่องยนต์บางประเภท ลูกสูบอาจชนกับวาล์วทำให้เครื่องยนต์เสียหายรุนแรง จึงต้องเปลี่ยนตามระยะที่กำหนดอย่างเคร่งครัด"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"การถ่ายน้ำมันเบรกควรทำเมื่อใด และเพราะเหตุใด", choices:["ไม่จำเป็นต้องเปลี่ยนตลอดอายุการใช้งานรถ","ควรเปลี่ยนตามระยะที่กำหนด เพราะน้ำมันเบรกดูดความชื้นจากอากาศได้ ทำให้ประสิทธิภาพการเบรกลดลงเมื่อใช้งานนาน","เปลี่ยนเฉพาะเมื่อเบรกมีเสียงดังเท่านั้น","เปลี่ยนพร้อมยางรถทุกครั้ง"], correct:1, why:"น้ำมันเบรกมีคุณสมบัติดูดความชื้นจากอากาศได้ตามธรรมชาติ เมื่อใช้งานไปนานความชื้นที่สะสมจะทำให้จุดเดือดของน้ำมันเบรกลดลง เสี่ยงต่อการเกิดฟองอากาศในระบบเบรกเมื่อเบรกร้อนจัด (เบรกเฟด) จึงควรเปลี่ยนตามระยะเวลาที่ผู้ผลิตกำหนด"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"เมื่อต้องขับรถถอยหลังเข้าซองจอด ควรปฏิบัติตามหลักใด", choices:["เร่งความเร็วถอยให้เร็วที่สุดเพื่อประหยัดเวลา","มองกระจกและเลี้ยวมองหลังโดยตรงร่วมกัน ถอยด้วยความเร็วต่ำ และหยุดตรวจสอบเป็นระยะ","ใช้กล้องมองหลังอย่างเดียวโดยไม่ต้องเลี้ยวมองจริง","ให้คนอื่นเป็นคนขับแทนเสมอ"], correct:1, why:"การถอยรถเข้าซองจอดอย่างปลอดภัยควรใช้ทั้งกระจกมองข้าง กระจกมองหลัง และการเลี้ยวมองหลังโดยตรงประกอบกัน ถอยด้วยความเร็วต่ำและหยุดตรวจสอบเป็นระยะเพื่อลดความเสี่ยงชนสิ่งกีดขวางที่มองไม่เห็นจากกล้องหรือกระจกเพียงอย่างเดียว"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"หลักการ \"3 วินาที\" ในการเว้นระยะห่างจากรถคันหน้าใช้วิธีนับอย่างไร", choices:["นับจากเวลาที่รถคันหน้าผ่านจุดอ้างอิงจนถึงเวลาที่รถเราผ่านจุดเดียวกัน ควรมากกว่า 3 วินาที","นับระยะทางเป็นเมตรจากป้ายบอกระยะทาง","นับจำนวนรถที่แซงผ่านไป 3 คัน","ไม่มีวิธีนับที่แน่นอน ใช้ความรู้สึกอย่างเดียว"], correct:0, why:"หลักการ 3 วินาทีคือ เลือกจุดอ้างอิงข้างทาง เช่น เสาไฟหรือป้าย เมื่อรถคันหน้าผ่านจุดนั้นให้เริ่มนับ ถ้ารถเราผ่านจุดเดียวกันก่อนนับครบ 3 วินาที แสดงว่าระยะห่างน้อยเกินไป ควรเว้นระยะเพิ่มขึ้น วิธีนี้ช่วยประเมินระยะห่างที่ปลอดภัยได้ง่ายโดยไม่ต้องวัดระยะจริง"},
+{cat:"other", catName:"ป้ายเตือน", q:"ป้ายรูปสามเหลี่ยมพื้นเหลือง มีรูปทางโค้งรัศมีแคบสองทิศทางสลับกัน (โค้งหักศอกต่อเนื่อง) หมายถึงอะไร", choices:["ทางตรงยาวข้างหน้า","ข้างหน้ามีทางโค้งหักศอกต่อเนื่องกันหลายโค้ง ให้ลดความเร็วและเพิ่มความระมัดระวัง","เขตห้ามแซงถาวร","ทางแยกรูปตัววาย"], correct:1, why:"ป้ายเตือนรูปทางโค้งต่อเนื่องหลายทิศทาง หมายถึงข้างหน้ามีทางโค้งหักศอกติดต่อกันหลายโค้ง ผู้ขับขี่ควรลดความเร็วลงล่วงหน้าและเพิ่มความระมัดระวังเป็นพิเศษตลอดช่วงทางโค้งนั้น"},
+{cat:"other", catName:"มารยาทและจิตสำนึก", q:"เมื่อขับรถแล้วมีรถคันหลังต้องการแซงขึ้นเนื่องจากขับเร็วกว่า ควรปฏิบัติอย่างไร", choices:["เร่งความเร็วแข่งไม่ให้แซงผ่าน","ชะลอความเร็วลงเล็กน้อยและให้ทางแซงอย่างปลอดภัยเมื่อมีจังหวะเหมาะสม","บีบแตรไล่ให้ถอยไป","เปลี่ยนช่องทางกะทันหันโดยไม่มองกระจก"], correct:1, why:"เมื่อพบรถคันหลังต้องการแซง ควรมีน้ำใจให้ทางโดยชะลอความเร็วลงเล็กน้อยและเปิดโอกาสให้แซงผ่านไปอย่างปลอดภัยเมื่อมีจังหวะเหมาะสม การแข่งความเร็วหรือกีดขวางเป็นพฤติกรรมที่เสี่ยงอันตรายและผิดมารยาทการขับขี่"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"รถที่ขับอยู่ในช่องทางที่กำหนดให้ตรงไปเท่านั้น (มีลูกศรตรงบนพื้นถนน) แต่ต้องการเลี้ยว ควรทำอย่างไร", choices:["เลี้ยวได้เลยถ้าไม่มีรถคันอื่น","เปลี่ยนไปยังช่องทางที่กำหนดให้เลี้ยวก่อนถึงทางแยก ไม่ฝ่าฝืนขับตรงแล้วตัดเลี้ยวกะทันหัน","หยุดรถกลางช่องทางแล้วรอเปลี่ยนใจ","ขับตรงไปก่อนแล้วค่อยกลับรถทีหลัง"], correct:1, why:"เมื่อขับอยู่ในช่องทางที่กำหนดทิศทางเฉพาะ (เช่น ตรงไปเท่านั้น) แต่ต้องการเปลี่ยนทิศทาง ต้องเปลี่ยนช่องทางไปยังช่องที่กำหนดทิศทางที่ต้องการล่วงหน้าก่อนถึงทางแยก ห้ามฝ่าฝืนขับตามลูกศรผิดทิศทางหรือตัดเลี้ยวกะทันหันซึ่งเสี่ยงอันตรายและผิดกฎหมาย"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"การจอดรถในที่ห้ามจอดแล้วเปิดไฟฉุกเฉินไว้ ถือว่าได้รับการยกเว้นความผิดหรือไม่", choices:["ได้รับการยกเว้นเสมอถ้าเปิดไฟฉุกเฉิน","ไม่ได้รับการยกเว้น การเปิดไฟฉุกเฉินไม่ใช่ใบอนุญาตให้จอดในที่ห้ามจอด ยังคงมีความผิดตามกฎหมาย","ได้รับการยกเว้นเฉพาะเวลากลางคืน","ได้รับการยกเว้นถ้าจอดไม่เกิน 5 นาที"], correct:1, why:"การเปิดไฟฉุกเฉินเป็นเพียงการแจ้งเตือนรถคันอื่นว่ามีเหตุการณ์ผิดปกติ ไม่ใช่การได้รับอนุญาตให้จอดในบริเวณห้ามจอด ผู้ขับขี่ที่จอดรถในที่ห้ามจอดยังคงมีความผิดตามกฎหมายไม่ว่าจะเปิดไฟฉุกเฉินหรือไม่ก็ตาม"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"รถยนต์ที่ติดตั้งกระจกกรองแสงหรือฟิล์มกรองแสงเข้มเกินกว่าที่กฎหมายกำหนด มีความผิดหรือไม่", choices:["ไม่ผิด เพราะเป็นความสวยงามส่วนบุคคล","ผิดกฎหมาย เพราะกฎหมายกำหนดค่าความเข้มของฟิล์มกระจกด้านหน้าและด้านข้างคนขับไว้ไม่ให้เข้มเกินมาตรฐาน","ผิดเฉพาะกระจกบังลมหน้าเท่านั้น กระจกข้างไม่มีข้อกำหนด","ผิดเฉพาะรถที่จดทะเบียนใหม่เท่านั้น"], correct:1, why:"กฎหมายกำหนดค่าความเข้มของฟิล์มกรองแสงที่ติดกระจกบังลมหน้าและกระจกด้านข้างคนขับไว้ไม่ให้เข้มเกินมาตรฐานที่กำหนด เพื่อให้ผู้ขับขี่มองเห็นสภาพภายนอกได้ชัดเจนและเจ้าหน้าที่สามารถมองเห็นผู้ขับขี่ภายในรถได้ในกรณีฉุกเฉิน"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีสัญลักษณ์รถบรรทุกกับตัวเลขน้ำหนัก หมายถึงอะไร", choices:["ห้ามรถบรรทุกที่มีน้ำหนักเกินตัวเลขที่กำหนดผ่านเส้นทางนั้น","บังคับให้รถบรรทุกทุกคันต้องผ่านเส้นทางนี้เท่านั้น","แนะนำเส้นทางสำหรับรถบรรทุก","จุดชั่งน้ำหนักรถบรรทุก"], correct:0, why:"ป้ายที่มีสัญลักษณ์รถบรรทุกพร้อมตัวเลขน้ำหนักกำกับ เป็นป้ายบังคับห้ามรถบรรทุกที่มีน้ำหนักเกินกว่าตัวเลขที่ระบุผ่านเข้าไปในเส้นทางนั้น มักพบบริเวณสะพานหรือถนนที่มีข้อจำกัดด้านโครงสร้าง"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"เมื่อเครื่องปรับอากาศในรถไม่เย็นเหมือนเดิม สาเหตุที่พบบ่อยที่สุดคืออะไร", choices:["น้ำมันเครื่องพร่อง","น้ำยาแอร์ (สารทำความเย็น) รั่วหรือพร่องไป","ยางรถอ่อน","ไฟหน้าเสีย"], correct:1, why:"อาการแอร์ไม่เย็นที่พบบ่อยที่สุดมักเกิดจากน้ำยาแอร์รั่วซึมออกจากระบบทีละน้อยจนพร่องไป ทำให้ระบบทำความเย็นทำงานได้ไม่เต็มประสิทธิภาพ ควรนำรถเข้าตรวจเช็คระบบแอร์และเติมน้ำยาตามความเหมาะสม"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"การอุ่นเครื่องยนต์ก่อนขับในรถยนต์รุ่นใหม่ที่ใช้ระบบหัวฉีดอิเล็กทรอนิกส์ จำเป็นต้องทำนานเท่าใด", choices:["ต้องอุ่นเครื่องอย่างน้อย 10-15 นาทีเสมอ","ไม่จำเป็นต้องอุ่นเครื่องนาน เพียงติดเครื่องรอสักครู่ (ไม่กี่วินาทีถึง 1 นาที) แล้วขับออกไปได้เลยโดยขับช้าๆ ช่วงแรก","ต้องอุ่นเครื่องทุกครั้งอย่างน้อย 30 นาที","ไม่ต้องอุ่นเครื่องเลยแม้แต่วินาทีเดียว"], correct:1, why:"รถยนต์รุ่นใหม่ที่ใช้ระบบหัวฉีดอิเล็กทรอนิกส์ไม่จำเป็นต้องอุ่นเครื่องนานเหมือนรถคาร์บูเรเตอร์รุ่นเก่า เพียงติดเครื่องรอสักครู่ให้ระบบต่างๆ พร้อมทำงาน แล้วสามารถขับออกไปได้โดยขับด้วยความเร็วต่ำในช่วงแรกเพื่อให้น้ำมันเครื่องไหลเวียนทั่วถึงก่อน"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"เมื่อขับรถผ่านสี่แยกที่ไฟจราจรดับสนิททั้งหมด (ไฟฟ้าขัดข้อง) ควรปฏิบัติอย่างไร", choices:["ขับผ่านไปตามปกติเพราะไม่มีสัญญาณห้าม","ปฏิบัติเสมือนเป็นทางแยกที่ไม่มีสัญญาณไฟ คือชะลอ หยุดดูให้ปลอดภัย และให้รถทางขวามือไปก่อน","หยุดรอจนกว่าไฟจะติดเท่านั้น ห้ามขับผ่านเด็ดขาด","เร่งความเร็วให้พ้นทางแยกโดยเร็วที่สุด"], correct:1, why:"เมื่อสัญญาณไฟจราจรดับสนิทจากไฟฟ้าขัดข้อง ให้ปฏิบัติเสมือนเป็นทางแยกที่ไม่มีสัญญาณไฟควบคุม คือชะลอความเร็ว หยุดดูความปลอดภัยรอบด้าน และให้รถที่มาทางขวามือของตนไปก่อนตามหลักทั่วไป"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"อาการ \"ตาบอดแดด\" (Sun Glare) ขณะขับรถช่วงเช้าหรือเย็นที่แสงแดดจ้าตรงหน้า ควรแก้ไขอย่างไร", choices:["ปิดตาชั่วขณะแล้วขับต่อ","ใช้แผ่นบังแดดในรถ สวมแว่นกันแดด ลดความเร็ว และเพิ่มระยะห่างจากรถคันหน้า","เร่งความเร็วให้พ้นช่วงแสงจ้าโดยเร็ว","เปิดไฟสูงสู้แสงแดด"], correct:1, why:"เมื่อเจอแสงแดดจ้าจนมองเห็นไม่ชัด ควรใช้แผ่นบังแดดในรถ สวมแว่นกันแดด ลดความเร็วลง และเพิ่มระยะห่างจากรถคันหน้าเพื่อชดเชยระยะการมองเห็นที่ลดลง การเร่งความเร็วหรือเปิดไฟสูงไม่ช่วยแก้ปัญหาและเพิ่มความเสี่ยง"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อรถของเราจอดติดไฟแดงอยู่ในช่องทางตรงและมีรถพยาบาลไซเรนดังมาจากด้านหลังในสถานการณ์ที่ไม่มีทางให้หลบ ควรทำอย่างไร", choices:["ฝ่าไฟแดงไปทันทีโดยไม่มองสภาพแวดล้อม","หากปลอดภัยและไม่มีรถขวางอาจขยับข้ามเส้นหยุดหรือฝ่าไฟแดงอย่างระมัดระวังเพื่อเปิดทาง แต่ต้องมั่นใจว่าไม่มีรถตัดผ่านทางแยกก่อน","อยู่นิ่งเฉยไม่ต้องทำอะไรเพราะไฟยังแดงอยู่","บีบแตรตอบโต้รถพยาบาล"], correct:1, why:"ในสถานการณ์ฉุกเฉินที่ไม่มีทางให้หลบ กฎหมายเปิดช่องให้ผู้ขับขี่สามารถขยับรถหรือฝ่าฝืนกฎจราจรบางประการเพื่อเปิดทางให้รถฉุกเฉินได้ แต่ต้องกระทำด้วยความระมัดระวังสูงสุดและมั่นใจว่าจะไม่ก่อให้เกิดอุบัติเหตุกับรถที่กำลังตัดผ่านทางแยกในทิศทางอื่น"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"ใบขับขี่ระหว่างประเทศ (International Driving Permit) มีไว้เพื่อจุดประสงค์ใด", choices:["ใช้แทนใบขับขี่ไทยได้ตลอดชีพในทุกประเทศ","ใช้เป็นเอกสารแปลใบขับขี่ไทยเป็นภาษาสากล เพื่อขับรถในต่างประเทศที่ยอมรับอนุสัญญาที่เกี่ยวข้อง","ใช้แทนหนังสือเดินทางได้","ออกให้เฉพาะนักท่องเที่ยวต่างชาติที่มาไทยเท่านั้น"], correct:1, why:"ใบขับขี่ระหว่างประเทศเป็นเอกสารที่แปลข้อมูลใบขับขี่ของประเทศต้นทางให้เป็นภาษาสากลตามอนุสัญญาว่าด้วยการจราจรทางถนน ทำให้ผู้ถือสามารถขับรถในประเทศที่เป็นภาคีอนุสัญญาเดียวกันได้ โดยต้องใช้คู่กับใบขับขี่ตัวจริงของประเทศตนเองเสมอ"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีสัญลักษณ์รถยนต์และรถจักรยานยนต์อยู่ในกรอบเดียวกัน หมายถึงอะไร", choices:["ห้ามรถยนต์และรถจักรยานยนต์เข้า","เส้นทางที่กำหนดให้ใช้ได้เฉพาะรถยนต์และรถจักรยานยนต์ ยานพาหนะอื่นห้ามเข้า","เขตจอดรถรวมสำหรับสองประเภทนี้","ป้ายเตือนจุดตัดรถจักรยานยนต์"], correct:1, why:"ป้ายบังคับที่มีสัญลักษณ์ยานพาหนะสองประเภทรวมกันในกรอบเดียวกัน หมายถึงเส้นทางนั้นกำหนดให้ใช้ได้เฉพาะยานพาหนะประเภทที่ระบุเท่านั้น ยานพาหนะประเภทอื่นที่ไม่ได้ระบุไว้ห้ามเข้าใช้เส้นทาง"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"หากพบว่าควันไอเสียจากท่อไอเสียมีสีขาวข้นออกมาต่อเนื่องขณะเครื่องยนต์ทำงานปกติ (ไม่ใช่ไอน้ำช่วงอากาศเย็น) อาจบ่งบอกถึงปัญหาใด", choices:["น้ำมันเครื่องมากเกินไป ไม่มีผลเสีย","อาจมีน้ำหล่อเย็นรั่วเข้าไปในห้องเผาไหม้ ซึ่งเป็นปัญหาร้ายแรงที่ควรตรวจเช็คทันที","เป็นเรื่องปกติของเครื่องยนต์ดีเซลทุกคัน","ยางรถร้อนจัด"], correct:1, why:"ควันไอเสียสีขาวข้นที่ออกมาต่อเนื่องขณะเครื่องยนต์ทำงานที่อุณหภูมิปกติ มักบ่งบอกถึงน้ำหล่อเย็นรั่วเข้าไปผสมกับการเผาไหม้ในกระบอกสูบ ซึ่งเป็นสัญญาณของปัญหาร้ายแรง เช่น ปะเก็นฝาสูบเสีย ควรนำรถเข้าตรวจเช็คโดยด่วนก่อนเครื่องยนต์เสียหายมากขึ้น"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"การใช้โทรศัพท์มือถือขณะขับรถโดยไม่ใช้อุปกรณ์เสริม (แฮนด์ฟรี) มีความผิดตามกฎหมายหรือไม่", choices:["ไม่ผิด ถ้าใช้เวลาสั้นๆ ไม่เกิน 1 นาที","ผิดกฎหมายจราจร มีโทษปรับ เพราะถือเป็นการขับรถโดยไม่ใช้ความระมัดระวังเต็มที่","ผิดเฉพาะเวลากลางคืนเท่านั้น","ผิดเฉพาะกรณีเกิดอุบัติเหตุขึ้นจริงเท่านั้น"], correct:1, why:"กฎหมายจราจรห้ามผู้ขับขี่ใช้โทรศัพท์มือถือขณะขับรถโดยไม่ใช้อุปกรณ์เสริมที่ทำให้สามารถพูดได้โดยไม่ต้องถือหรือจับโทรศัพท์ เพราะถือว่าเป็นการลดความระมัดระวังในการควบคุมรถ มีโทษปรับตามที่กฎหมายกำหนดไม่ว่าจะใช้เวลานานเท่าใด"},
+{cat:"other", catName:"มารยาทและจิตสำนึก", q:"เมื่อขับรถผ่านบริเวณที่มีขบวนแห่หรือขบวนพาเหรดกำลังเคลื่อนผ่าน ควรปฏิบัติอย่างไร", choices:["บีบแตรและเร่งความเร็วแทรกผ่านขบวน","หยุดรถหรือชะลอให้ขบวนผ่านไปก่อนอย่างปลอดภัย ด้วยความอดทนและไม่แสดงอาการรำคาญ","ขับสวนเข้าไปในขบวนเพื่อความรวดเร็ว","จอดรถขวางถนนแล้วลงไปดูขบวน"], correct:1, why:"เมื่อพบขบวนแห่หรือกิจกรรมที่ได้รับอนุญาตให้ใช้ถนน ผู้ขับขี่ควรหยุดรถหรือชะลอความเร็วให้ขบวนผ่านไปก่อนด้วยความอดทน ไม่แสดงอาการรำคาญหรือพยายามแทรกผ่าน เพื่อความปลอดภัยของทั้งผู้ร่วมขบวนและตัวผู้ขับขี่เอง"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"รถที่กำลังออกจากทางร่วม เช่น จากซอยหรือลานจอดรถเข้าสู่ถนนใหญ่ ต้องปฏิบัติอย่างไรต่อรถที่แล่นอยู่ในถนนใหญ่", choices:["มีสิทธิ์ออกก่อนเสมอเพราะกำลังเร่งรีบ","ต้องหยุดหรือชะลอให้รถที่แล่นอยู่ในถนนใหญ่ (ทางเอก) ผ่านไปก่อนเสมอ","ให้บีบแตรแล้วออกได้ทันที","ขึ้นอยู่กับว่าใครขับรถใหญ่กว่า"], correct:1, why:"หลักการพื้นฐานคือรถที่ออกจากทางร่วม เช่น ซอยหรือลานจอดรถ เข้าสู่ถนนสายหลัก (ทางเอก) ต้องหยุดหรือชะลอให้รถที่แล่นอยู่ในถนนใหญ่ผ่านไปก่อนเสมอ เนื่องจากถนนใหญ่ถือเป็นทางเอกที่มีสิทธิ์ทางมากกว่าทางรอง"},
+{cat:"other", catName:"ป้ายเตือน", q:"ป้ายรูปสามเหลี่ยมพื้นเหลือง มีรูปคนงานกำลังโบกธง หมายถึงอะไร", choices:["เขตห้ามผ่านเด็ดขาด","ข้างหน้ามีเจ้าหน้าที่ควบคุมการจราจรชั่วคราว เช่น พื้นที่ก่อสร้าง ให้ปฏิบัติตามสัญญาณของเจ้าหน้าที่","เขตพักผ่อนสำหรับคนงาน","ป้ายแนะนำเส้นทางเลี่ยง"], correct:1, why:"ป้ายเตือนรูปคนงานโบกธง บ่งบอกว่าข้างหน้ามีเจ้าหน้าที่ควบคุมการจราจรชั่วคราว มักพบในพื้นที่ก่อสร้างหรือซ่อมถนน ผู้ขับขี่ต้องปฏิบัติตามสัญญาณของเจ้าหน้าที่อย่างเคร่งครัดแทนสัญญาณไฟปกติ"},
+{cat:"maint", catName:"เครื่องยนต์และการบำรุงรักษา", q:"เมื่อเปลี่ยนยางใหม่ทั้ง 4 เส้น เหตุใดจึงควรทำการถ่วงล้อและตั้งศูนย์ล้อร่วมด้วย", choices:["ไม่จำเป็น เพราะยางใหม่ไม่มีปัญหาเรื่องความสมดุลอยู่แล้ว","เพื่อให้น้ำหนักยางแต่ละจุดกระจายสมดุลและมุมล้อตรงตามมาตรฐาน ลดการสั่นและยางสึกไม่สม่ำเสมอ","เพื่อให้ยางมีสีดำเงางามขึ้น","เป็นเพียงขั้นตอนทางการตลาดของร้านยาง ไม่มีผลจริง"], correct:1, why:"แม้ยางใหม่จะไม่มีปัญหาจากการสึกหรอ แต่การถ่วงล้อช่วยให้น้ำหนักกระจายสมดุลรอบเส้นยาง ลดอาการสั่นขณะขับความเร็วสูง ส่วนการตั้งศูนย์ล้อช่วยปรับมุมล้อให้ตรงตามมาตรฐานโรงงาน ลดการสึกหรอไม่สม่ำเสมอและช่วยให้รถวิ่งตรงไม่ดึงไปด้านใดด้านหนึ่ง"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"เมื่อขับรถลงเนินชันขณะฝนตกและถนนลื่น ควรใช้ความเร็วและเทคนิคใด", choices:["ขับเร็วให้พ้นเนินโดยเร็วที่สุด","ลดความเร็วลงมากกว่าปกติ ใช้เกียร์ต่ำช่วยหน่วง และหลีกเลี่ยงการเบรกกะทันหันซึ่งอาจทำให้ล้อล็อกและไถล","ขับความเร็วเท่าปกติแต่เกาะพวงมาลัยแน่นขึ้น","ปิดไฟหน้าเพื่อประหยัดพลังงานแบตเตอรี่"], correct:1, why:"เมื่อลงเนินชันในสภาพถนนเปียกลื่น ควรลดความเร็วลงมากกว่าสภาพปกติ ใช้เกียร์ต่ำเพื่ออาศัยแรงหน่วงของเครื่องยนต์ และหลีกเลี่ยงการเบรกกะทันหันซึ่งอาจทำให้ล้อล็อกและรถไถลเสียการควบคุมได้ง่ายกว่าสภาพถนนแห้ง"},
+{cat:"car", catName:"กฎหมายรถยนต์", q:"การนำรถที่ยังผ่อนชำระไม่หมด (ติดไฟแนนซ์) ไปขายต่อโดยไม่แจ้งผู้ให้เช่าซื้อ มีความผิดหรือไม่", choices:["ไม่ผิด เพราะเป็นสิทธิ์ของผู้ครอบครองรถ","มีความผิด เพราะกรรมสิทธิ์ในรถยังเป็นของผู้ให้เช่าซื้อจนกว่าจะผ่อนชำระครบถ้วน การขายต่อโดยไม่ได้รับความยินยอมถือเป็นความผิดตามกฎหมาย","ผิดเฉพาะกรณีมูลค่ารถเกิน 1 ล้านบาท","ไม่มีข้อกำหนดทางกฎหมายเกี่ยวกับเรื่องนี้"], correct:1, why:"รถที่อยู่ระหว่างการเช่าซื้อ กรรมสิทธิ์ที่แท้จริงยังคงเป็นของบริษัทผู้ให้เช่าซื้อจนกว่าผู้เช่าซื้อจะผ่อนชำระครบถ้วนตามสัญญา การนำรถไปขายต่อหรือโอนกรรมสิทธิ์โดยไม่ได้รับความยินยอมจากผู้ให้เช่าซื้อ ถือเป็นความผิดทั้งทางแพ่งและอาจถึงขั้นอาญาในบางกรณี"},
+{cat:"traffic", catName:"กฎหมายจราจรทางบก", q:"เมื่อขับรถอยู่ในอุโมงค์ที่มีป้ายกำหนดความเร็วต่ำกว่าปกติ ควรปฏิบัติอย่างไร", choices:["ขับความเร็วตามป้ายจำกัดปกติของถนนนอกอุโมงค์","ลดความเร็วลงตามป้ายที่กำหนดในอุโมงค์ และเปิดไฟหน้าเสมอแม้เป็นเวลากลางวัน","ปิดไฟทั้งหมดเพื่อประหยัดพลังงาน","เร่งความเร็วให้พ้นอุโมงค์โดยเร็วที่สุด"], correct:1, why:"ในอุโมงค์ควรลดความเร็วลงตามป้ายจำกัดที่กำหนดไว้เฉพาะ เนื่องจากสภาพแสงและการระบายอากาศต่างจากถนนเปิดโล่ง และต้องเปิดไฟหน้าเสมอแม้เป็นเวลากลางวัน เพื่อให้มองเห็นและถูกมองเห็นได้ชัดเจนในสภาพแสงน้อยภายในอุโมงค์"},
+{cat:"other", catName:"เทคนิคการขับรถอย่างปลอดภัย", q:"การปรับตั้งกระจกมองข้างที่ถูกต้องเพื่อลดจุดบอด (Blind Spot) ควรปรับอย่างไร", choices:["ปรับให้เห็นข้างตัวถังรถของตัวเองเป็นส่วนใหญ่","ปรับให้เห็นขอบตัวถังรถเพียงเล็กน้อยที่ขอบกระจก ส่วนใหญ่ของภาพเป็นพื้นที่ถนนด้านข้างและด้านหลัง เพื่อลดพื้นที่จุดบอด","ปรับให้เห็นเฉพาะท้องฟ้าด้านบน","ไม่ต้องปรับ ใช้ค่ามาตรฐานจากโรงงานเสมอ"], correct:1, why:"การปรับกระจกมองข้างที่ช่วยลดจุดบอดได้ดี ควรปรับให้เห็นขอบตัวถังรถของตัวเองเพียงเล็กน้อยที่ขอบกระจกเท่านั้น ส่วนใหญ่ของภาพในกระจกควรเป็นพื้นที่ถนนด้านข้างและด้านหลัง ซึ่งช่วยขยายมุมมองและลดพื้นที่จุดบอดที่กระจกมองหลังมองไม่เห็น"},
+{cat:"sign", catName:"ป้ายบังคับ", q:"ป้ายวงกลมพื้นน้ำเงิน มีตัวอักษร \"ONE WAY\" หรือลูกศรตรงพร้อมข้อความกำกับทิศทางเดียว หมายถึงอะไร", choices:["ถนนสองทิศทางปกติ","ถนนเดินรถทางเดียวตามทิศทางที่ระบุ ห้ามขับสวนทาง","เขตจอดรถได้ทางเดียว","ป้ายแนะนำเส้นทางลัด"], correct:1, why:"ป้ายที่ระบุ ONE WAY หรือมีลูกศรตรงกำกับทิศทางเดียวบนพื้นสีน้ำเงิน หมายถึงถนนนั้นเป็นถนนเดินรถทางเดียวตามทิศทางที่ระบุเท่านั้น ผู้ขับขี่ห้ามขับสวนทิศทางเด็ดขาดเพราะเสี่ยงชนประสานงากับรถที่ขับตามทิศทางที่ถูกต้อง"},
+];
+
+// ---------- STATE ----------
+let quizQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let userAnswers = []; // {q, chosenIdx, correctIdx, isCorrect}
+let missedQTexts = new Set(); // accumulates across attempts this session
+let nextIsWrongOnly = false;
+let streak = 0;
+let bestStreak = 0;
+
+// ---------- MULTIPLAYER STATE ----------
+let peer = null;
+let conn = null;
+let isMultiplayer = false;
+let isHost = false;
+let myNick = "คุณ";
+let oppNick = "เพื่อน";
+let oppScore = 0;
+let oppIndex = 0;
+let oppFinished = false;
+let myFinished = false;
+let sharedQuizSet = null; // used to sync same question set between host & guest
+
+// ---------- POKER COIN STATE ----------
+let profileName = '';
+let coins = 500;
+let currentBet = 0;
+let sessionStartCoins = 500;
+let oppCoins = 500;
+let oppLastBet = null;
+
+function loadProfile(name){
+  try{
+    const raw = localStorage.getItem('driveQuizProfile_'+name);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {coins:500, gamesPlayed:0, bestStreakEver:0};
+}
+function saveProfile(){
+  try{
+    localStorage.setItem('driveQuizProfile_'+profileName, JSON.stringify({coins, gamesPlayed: (loadProfile(profileName).gamesPlayed||0), bestStreakEver: Math.max(bestStreak, loadProfile(profileName).bestStreakEver||0)}));
+    localStorage.setItem('driveQuizLastNick', profileName);
+  }catch(e){}
+}
+
+function doLogin(){
+  const name = document.getElementById('loginNickInput').value.trim();
+  if(!name){ alert('ใส่ชื่อเล่นก่อนนะ'); return; }
+  profileName = name;
+  myNick = name;
+  const profile = loadProfile(name);
+  const isReturning = localStorage.getItem('driveQuizProfile_'+name) !== null;
+  coins = profile.coins != null ? profile.coins : 500;
+  bestStreak = profile.bestStreakEver || 0;
+  saveProfile();
+
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  document.getElementById('welcomeText').textContent = isReturning ? `👋 ยินดีต้อนรับกลับมา ${name}!` : `🎉 ยินดีต้อนรับ ${name}!`;
+  document.getElementById('coinBalanceText').textContent = `🪙 ${coins}`;
+}
+
+function placeBet(amount){
+  if(amount > coins) amount = coins;
+  currentBet = amount;
+  document.getElementById('betRow').classList.add('hidden');
+  document.getElementById('choicesBox').classList.remove('hidden');
+}
+function placeBetAllIn(){
+  placeBet(coins);
+}
+
+const catEmoji = {
+  traffic: "🚦",
+  car: "📋",
+  sign: "🛑",
+  maint: "🔧",
+  other: "🎲"
+};
+const goodBanners = ["🎉 ถูกต้อง! สุดยอด","✅ เป๊ะเลย!","🌟 เก่งมาก ไปต่อ!","💪 ใช่เลย!","🔥 แม่นมาก!"];
+const badBanners = ["❌ ยังไม่ถูก ไม่เป็นไร ดูเฉลยเลย","🙈 เกือบแล้ว ลองอ่านคำอธิบายนะ","📖 พลาดนิดเดียว จำไว้เลยนะ"];
+const funFacts = [
+  "รู้มั้ย? กฎ 10 เมตรจากทางแยกมีไว้กันไม่ให้บังสายตาคนเลี้ยว ไม่ใช่กันจอดเฉยๆ นะ 👀",
+  "ป้ายวงกลมส่วนใหญ่คือป้ายบังคับ ส่วนป้ายสามเหลี่ยมพื้นเหลืองคือป้ายเตือนเสมอ จำสีไว้ก่อนจำความหมาย 🎨",
+  "เบรกไหม้บนทางลงเขาเกิดจาก 'เบรกค้าง' ไม่ใช่ 'เบรกแรง' ใช้เกียร์ต่ำช่วยจะปลอดภัยกว่า ⛰️",
+  "ฝนตกใหม่ๆ ถนนจะลื่นกว่าฝนตกนานแล้ว เพราะน้ำมันเก่าบนถนนลอยขึ้นมาผสมน้ำฝน 🌧️"
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuizSet(wrongOnly){
+  // Use all questions we have (each already tagged), shuffle order, shuffle choices per question.
+  let source = bank;
+  if(wrongOnly){
+    source = bank.filter(item => missedQTexts.has(item.q));
+  }
+  let shuffledBank = shuffle(source);
+  if(!wrongOnly){
+    shuffledBank = shuffledBank.slice(0, 50); // always draw a 50-question set, matching the real exam
+  }
+  return shuffledBank.map(item=>{
+    const choiceIdxs = shuffle(item.choices.map((c,i)=>i));
+    const newChoices = choiceIdxs.map(i=>item.choices[i]);
+    const newCorrect = choiceIdxs.indexOf(item.correct);
+    return {
+      cat:item.cat, catName:item.catName, q:item.q,
+      choices:newChoices, correct:newCorrect, why:item.why
+    };
+  });
+}
+
+function startQuiz(){
+  sessionStartCoins = coins;
+  isMultiplayer = false;
+  document.getElementById('opponentRow').classList.add('hidden');
+  quizQuestions = buildQuizSet(false);
+  currentIndex = 0;
+  score = 0;
+  userAnswers = [];
+  streak = 0;
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  renderQuestion();
+}
+
+function retryWrongOnly(){
+  if(missedQTexts.size === 0) return;
+  sessionStartCoins = coins;
+  isMultiplayer = false;
+  quizQuestions = buildQuizSet(true);
+  currentIndex = 0;
+  score = 0;
+  userAnswers = [];
+  streak = 0;
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  renderQuestion();
+}
+
+// ---------- MULTIPLAYER FUNCTIONS ----------
+function showMpLobby(){
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('mpLobbyScreen').classList.remove('hidden');
+  document.getElementById('nickInput').value = profileName;
+}
+
+function backToStart(){
+  if(peer){ try{ peer.destroy(); }catch(e){} peer=null; conn=null; }
+  isMultiplayer = false; isHost = false; oppFinished=false; myFinished=false;
+  document.getElementById('mpLobbyScreen').classList.add('hidden');
+  document.getElementById('mpWaitScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+}
+
+function genRoomCode(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for(let i=0;i<4;i++) code += chars[Math.floor(Math.random()*chars.length)];
+  return 'TH'+code;
+}
+
+function createRoom(){
+  myNick = document.getElementById('nickInput').value.trim() || 'ผู้เล่น 1';
+  isHost = true; isMultiplayer = true;
+  document.getElementById('mpLobbyScreen').classList.add('hidden');
+  document.getElementById('mpWaitScreen').classList.remove('hidden');
+  document.getElementById('mpWaitTitle').textContent = 'กำลังสร้างห้อง...';
+  document.getElementById('mpStatusText').textContent = 'กำลังเชื่อมต่อ...';
+
+  const code = genRoomCode();
+  peer = new Peer(code);
+  peer.on('open', id=>{
+    document.getElementById('roomCodeBox').classList.remove('hidden');
+    document.getElementById('roomCodeText').textContent = id;
+    document.getElementById('mpWaitTitle').textContent = 'ห้องพร้อมแล้ว!';
+    document.getElementById('mpStatusText').textContent = 'ส่งรหัสห้องให้เพื่อน แล้วรอเพื่อนกดเข้าร่วม...';
+  });
+  peer.on('connection', c=>{
+    conn = c;
+    setupConnHandlers();
+    conn.on('open', ()=>{
+      sharedQuizSet = buildQuizSet(false);
+      conn.send({type:'hello', nick:myNick});
+    });
+  });
+  peer.on('error', err=>{
+    document.getElementById('mpStatusText').textContent = 'เกิดข้อผิดพลาด: '+ (err.type||'ลองใหม่อีกครั้ง');
+  });
+}
+
+function joinRoom(){
+  myNick = document.getElementById('nickInput').value.trim() || 'ผู้เล่น 2';
+  const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+  if(!code){ alert('กรอกรหัสห้องก่อนนะ'); return; }
+  isHost = false; isMultiplayer = true;
+  document.getElementById('mpLobbyScreen').classList.add('hidden');
+  document.getElementById('mpWaitScreen').classList.remove('hidden');
+  document.getElementById('mpWaitTitle').textContent = 'กำลังเชื่อมต่อห้อง '+code+'...';
+  document.getElementById('mpStatusText').textContent = 'รอสักครู่นะ...';
+
+  peer = new Peer();
+  peer.on('open', ()=>{
+    conn = peer.connect(code);
+    setupConnHandlers();
+    conn.on('open', ()=>{
+      conn.send({type:'hello', nick:myNick});
+      document.getElementById('mpWaitTitle').textContent = 'เชื่อมต่อสำเร็จ!';
+      document.getElementById('mpStatusText').textContent = 'รอเจ้าของห้องกดเริ่มเกม...';
+    });
+  });
+  peer.on('error', err=>{
+    document.getElementById('mpStatusText').textContent = 'เชื่อมต่อไม่ได้ ลองเช็ครหัสห้องอีกครั้ง';
+  });
+}
+
+function setupConnHandlers(){
+  conn.on('data', data=>{
+    if(data.type === 'hello'){
+      oppNick = data.nick || 'เพื่อน';
+      document.getElementById('mpStatusText').textContent = `${oppNick} เชื่อมต่อแล้ว! 🎉`;
+      if(isHost){
+        document.getElementById('mpStartBtn').classList.remove('hidden');
+      }
+    }
+    if(data.type === 'startGame'){
+      sharedQuizSet = data.quizSet;
+      launchMultiplayerQuiz();
+    }
+    if(data.type === 'progress'){
+      oppScore = data.score;
+      oppIndex = data.index;
+      oppCoins = data.coins;
+      oppLastBet = data.lastBet;
+      updateOpponentRow();
+    }
+    if(data.type === 'finished'){
+      oppFinished = true;
+      oppScore = data.score;
+      oppCoins = data.coins;
+      updateOpponentRow();
+      maybeShowMpResults();
+    }
+  });
+  conn.on('close', ()=>{
+    document.getElementById('opponentStatus').textContent = 'หลุดการเชื่อมต่อ';
+  });
+}
+
+function mpBroadcastStart(){
+  if(!conn || !sharedQuizSet) return;
+  conn.send({type:'startGame', quizSet: sharedQuizSet});
+  launchMultiplayerQuiz();
+}
+
+function launchMultiplayerQuiz(){
+  sessionStartCoins = coins;
+  quizQuestions = sharedQuizSet;
+  currentIndex = 0;
+  score = 0;
+  userAnswers = [];
+  streak = 0;
+  oppScore = 0; oppIndex = 0; oppFinished = false; myFinished = false;
+  document.getElementById('mpWaitScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('opponentRow').classList.remove('hidden');
+  document.getElementById('opponentName').textContent = '🧑‍🤝‍🧑 ' + oppNick;
+  updateOpponentRow();
+  renderQuestion();
+}
+
+function updateOpponentRow(){
+  const statusEl = document.getElementById('opponentStatus');
+  const scoreEl = document.getElementById('opponentScore');
+  const betEl = document.getElementById('opponentBetInfo');
+  if(!scoreEl) return;
+  scoreEl.textContent = `🪙 ${oppCoins}`;
+  betEl.textContent = oppLastBet != null ? `🃏 วางล่าสุด ${oppLastBet}` : '🃏 -';
+  statusEl.textContent = oppFinished ? '🏁 ทำเสร็จแล้ว!' : `กำลังทำข้อ ${oppIndex+1}`;
+}
+
+function sendMpProgress(){
+  if(isMultiplayer && conn && conn.open){
+    conn.send({type:'progress', score, index: currentIndex, coins, lastBet: currentBet});
+  }
+}
+
+function sendMpFinished(){
+  if(isMultiplayer && conn && conn.open){
+    conn.send({type:'finished', score, coins});
+  }
+}
+
+function maybeShowMpResults(){
+  if(myFinished && oppFinished){
+    showResults();
+  }
+}
+
+function renderQuestion(){
+  const total = quizQuestions.length;
+  const item = quizQuestions[currentIndex];
+  document.getElementById('qCounter').textContent = `ข้อ ${currentIndex+1} / ${total}`;
+  document.getElementById('coinLiveText').textContent = `🪙 ${coins}`;
+  document.getElementById('progressFill').style.width = ((currentIndex)/total*100)+'%';
+  document.getElementById('qCat').textContent = `${catEmoji[item.cat] || '📌'} ${item.catName}`;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('explainBox').classList.add('hidden');
+  document.getElementById('feedbackBanner').classList.add('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+  currentBet = 0;
+  document.getElementById('betRow').classList.remove('hidden');
+  document.getElementById('choicesBox').classList.add('hidden');
+
+  const streakEl = document.getElementById('streakBadge');
+  if(streak >= 2){
+    streakEl.textContent = `🔥 คอมโบ x${streak}`;
+    streakEl.classList.remove('hidden');
+  } else {
+    streakEl.classList.add('hidden');
+  }
+
+  const box = document.getElementById('choicesBox');
+  box.innerHTML = '';
+  item.choices.forEach((choiceText, idx)=>{
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.textContent = choiceText;
+    btn.onclick = ()=>selectAnswer(idx);
+    box.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx){
+  const item = quizQuestions[currentIndex];
+  const isCorrect = idx === item.correct;
+  let coinDelta = 0;
+  if(isCorrect){
+    score++;
+    streak++;
+    if(streak > bestStreak) bestStreak = streak;
+    coinDelta = currentBet; // win back the bet amount as profit
+  } else {
+    streak = 0;
+    coinDelta = -currentBet; // lose the bet amount
+  }
+  coins = Math.max(0, coins + coinDelta);
+  saveProfile();
+
+  userAnswers.push({
+    q:item.q, catName:item.catName,
+    chosen: item.choices[idx], correctAns: item.choices[item.correct],
+    isCorrect, why:item.why, bet: currentBet, coinDelta
+  });
+
+  const choiceButtons = document.querySelectorAll('#choicesBox .choice');
+  choiceButtons.forEach((b,i)=>{
+    b.classList.add('disabled');
+    if(i===item.correct) b.classList.add('correct');
+    if(i===idx && !isCorrect) b.classList.add('wrong');
+  });
+
+  const banner = document.getElementById('feedbackBanner');
+  banner.classList.remove('hidden','good','bad');
+  const coinText = coinDelta > 0 ? ` <span class="coin-delta" style="color:#136B3E;">+${coinDelta} 🪙</span>` : (coinDelta < 0 ? ` <span class="coin-delta" style="color:#B0154A;">${coinDelta} 🪙</span>` : ` <span class="coin-delta" style="color:var(--muted);">เช็ค (ไม่เสี่ยง)</span>`);
+  if(isCorrect){
+    banner.classList.add('good');
+    banner.innerHTML = (streak >= 3
+      ? `${goodBanners[Math.floor(Math.random()*goodBanners.length)]} 🔥 คอมโบ x${streak}!`
+      : goodBanners[Math.floor(Math.random()*goodBanners.length)]) + coinText;
+  } else {
+    banner.classList.add('bad');
+    banner.innerHTML = badBanners[Math.floor(Math.random()*badBanners.length)] + coinText;
+  }
+
+  const explainBox = document.getElementById('explainBox');
+  explainBox.textContent = '💡 ' + item.why;
+  explainBox.classList.remove('hidden');
+
+  document.getElementById('coinLiveText').textContent = `🪙 ${coins}`;
+  const streakEl = document.getElementById('streakBadge');
+  if(streak >= 2){
+    streakEl.textContent = `🔥 คอมโบ x${streak}`;
+    streakEl.classList.remove('hidden');
+  } else {
+    streakEl.classList.add('hidden');
+  }
+
+  document.getElementById('nextBtn').classList.remove('hidden');
+  document.getElementById('nextBtn').textContent = (currentIndex === quizQuestions.length-1) ? '🏁 ดูผลคะแนน' : 'ข้อถัดไป ➜';
+  sendMpProgress();
+}
+
+function showWaitingForOpponent(){
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('mpWaitScreen').classList.remove('hidden');
+  document.getElementById('roomCodeBox').classList.add('hidden');
+  document.getElementById('mpStartBtn').classList.add('hidden');
+  document.getElementById('mpWaitEmoji').textContent = '⏳';
+  document.getElementById('mpWaitTitle').textContent = `ทำเสร็จแล้ว! ได้ ${score}/${quizQuestions.length} ข้อ`;
+  document.getElementById('mpStatusText').textContent = `รอ ${oppNick} ทำให้เสร็จก่อนนะ...`;
+}
+
+function nextQuestion(){
+  currentIndex++;
+  if(currentIndex >= quizQuestions.length){
+    myFinished = true;
+    if(isMultiplayer){
+      sendMpFinished();
+      if(oppFinished){
+        showResults();
+      } else {
+        showWaitingForOpponent();
+      }
+    } else {
+      showResults();
+    }
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults(){
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('mpWaitScreen').classList.add('hidden');
+  document.getElementById('mpLobbyScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  const coinDeltaTotal = coins - sessionStartCoins;
+  document.getElementById('coinStartNum').textContent = sessionStartCoins;
+  document.getElementById('coinEndNum').textContent = coins;
+  const deltaEl = document.getElementById('coinDeltaNum');
+  deltaEl.textContent = (coinDeltaTotal >= 0 ? '+' : '') + coinDeltaTotal;
+  deltaEl.style.color = coinDeltaTotal >= 0 ? '#136B3E' : '#B0154A';
+
+  const total = quizQuestions.length;
+  const pct = Math.round(score/total*100);
+  const passed = score >= Math.ceil(total*0.9);
+
+  document.getElementById('scoreBig').textContent = `${score}/${total}`;
+  document.getElementById('scorePct').textContent = `${pct}%`;
+  const circle = document.getElementById('scoreCircle');
+  circle.style.background = passed ? 'linear-gradient(135deg, var(--lime), #1FA860)' : 'linear-gradient(135deg, var(--hot-pink), var(--coral))';
+  const passTag = document.getElementById('passTag');
+  passTag.textContent = passed ? 'ผ่านเกณฑ์แล้ว!' : 'ยังไม่ผ่านเกณฑ์';
+  passTag.style.color = passed ? '#1FA860' : '#B0154A';
+
+  const mpCard = document.getElementById('mpResultCard');
+  if(isMultiplayer){
+    mpCard.classList.remove('hidden');
+    document.getElementById('mpMyScore').textContent = score;
+    document.getElementById('mpOppScore').textContent = oppScore;
+    document.getElementById('mpOppLabel').textContent = oppNick;
+    const winnerText = document.getElementById('mpWinnerText');
+    const winnerEmoji = document.getElementById('mpWinnerEmoji');
+    if(score > oppScore){ winnerText.textContent = `🎉 คุณชนะ! ${score} ต่อ ${oppScore}`; winnerEmoji.textContent='🏆'; }
+    else if(score < oppScore){ winnerText.textContent = `${oppNick} ชนะไป ${oppScore} ต่อ ${score}`; winnerEmoji.textContent='😅'; }
+    else { winnerText.textContent = `🤝 เสมอกันพอดี ${score} คะแนน`; winnerEmoji.textContent='🤝'; }
+  } else {
+    mpCard.classList.add('hidden');
+  }
+  document.getElementById('passEmoji').textContent = passed ? '🏆' : (pct>=70 ? '💪' : '📚');
+
+  const confettiWrap = document.getElementById('confettiWrap');
+  confettiWrap.innerHTML = '';
+  if(passed){
+    const colors = ['#FF3E7F','#FFC93C','#3DDC84','#12B7E0','#7B2FF7'];
+    for(let i=0;i<28;i++){
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = (Math.random()*100)+'%';
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      p.style.animationDelay = (Math.random()*0.6)+'s';
+      p.style.transform = `rotate(${Math.random()*360}deg)`;
+      confettiWrap.appendChild(p);
+    }
+  }
+
+  // category summary
+  const catTotals = {};
+  userAnswers.forEach(a=>{
+    if(!catTotals[a.catName]) catTotals[a.catName] = {correct:0, total:0};
+    catTotals[a.catName].total++;
+    if(a.isCorrect) catTotals[a.catName].correct++;
+  });
+  const catBox = document.getElementById('catSummary');
+  catBox.innerHTML = '';
+  const catColors = ['#12B7E0','#FF3E7F','#7B2FF7','#3DDC84','#FFC93C','#FF6B4A'];
+  let colorIdx = 0;
+  Object.keys(catTotals).forEach(cat=>{
+    const d = catTotals[cat];
+    const p = Math.round(d.correct/d.total*100);
+    const barColor = p===100 ? '#3DDC84' : (p>=60 ? catColors[colorIdx % catColors.length] : '#FF3E7F');
+    colorIdx++;
+    const row = document.createElement('div');
+    row.className = 'catbar-row';
+    row.innerHTML = `
+      <div class="catbar-label"><span>${cat}</span><span>${d.correct}/${d.total} ${p===100?'🌟':''}</span></div>
+      <div class="catbar-bg"><div class="catbar-fill" style="width:${p}%; background:${barColor}"></div></div>
+    `;
+    catBox.appendChild(row);
+  });
+
+  // fun fact footer inside the category card
+  const oldFact = catBox.parentElement.querySelector('.fun-fact');
+  if(oldFact) oldFact.remove();
+  const factDiv = document.createElement('div');
+  factDiv.className = 'fun-fact';
+  factDiv.innerHTML = `<span class="emoji">🎓</span><span>${funFacts[Math.floor(Math.random()*funFacts.length)]}</span>`;
+  catBox.parentElement.appendChild(factDiv);
+
+  // update the running set of missed questions: remove ones just answered correctly,
+  // add ones just answered wrong — so retry mode always reflects current weak spots
+  userAnswers.forEach(a=>{
+    if(a.isCorrect){ missedQTexts.delete(a.q); }
+    else { missedQTexts.add(a.q); }
+  });
+
+  // wrong review
+  const wrongBox = document.getElementById('wrongReview');
+  wrongBox.innerHTML = '';
+  const wrongs = userAnswers.filter(a=>!a.isCorrect);
+  const retryBtn = document.getElementById('retryWrongBtn');
+  if(missedQTexts.size > 0){
+    retryBtn.classList.remove('hidden');
+    retryBtn.textContent = `ซ้อมเฉพาะข้อที่ยังไม่แม่น (${missedQTexts.size} ข้อ)`;
+  } else {
+    retryBtn.classList.add('hidden');
+  }
+  if(wrongs.length===0){
+    document.getElementById('noWrong').classList.remove('hidden');
+  } else {
+    document.getElementById('noWrong').classList.add('hidden');
+    wrongs.forEach(w=>{
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      div.innerHTML = `
+        <div class="q-cat" style="margin-bottom:6px;">${w.catName}</div>
+        <div class="review-q">${w.q}</div>
+        <div class="review-your">คุณตอบ: ${w.chosen}</div>
+        <div class="review-correct">คำตอบที่ถูก: ${w.correctAns}</div>
+        <div class="explain-box">${w.why}</div>
+      `;
+      wrongBox.appendChild(div);
+    });
+  }
+}
+
+function restartQuiz(){
+  if(peer){ try{ peer.destroy(); }catch(e){} peer=null; conn=null; }
+  isMultiplayer = false; isHost = false; oppFinished=false; myFinished=false;
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
